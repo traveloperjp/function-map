@@ -1,0 +1,103 @@
+[src/app/actions.ts] 要約
+cancelOrder | 説明
+  > OrderRepository.remove
+  > OrdersPage | navigate | redirect("/orders");
+[src/app/api/orders/[id]/route.ts] 要約
+DELETE | 説明
+  > OrderRepository.remove
+[src/app/api/orders/route.ts] 要約
+GET | 説明
+  > fetchOrders
+POST | 説明
+  > withAuth
+  > saveOrder
+[src/app/layout.tsx] 要約
+RootLayout | 説明 | view
+  > Header | show
+[src/app/orders/[id]/page.tsx] 要約
+generateMetadata | 説明
+  > findOrder
+OrderPage | 説明 | view
+  > findOrder
+  > formatPrice
+  > CancelButton | show
+[src/app/orders/page.tsx] 要約
+OrdersPage | 説明 | view
+  > fetchOrders
+  > OrderList | show
+[src/components/cancel-button.tsx] 要約
+CancelButton | 説明 | view
+  > cancelOrder | press
+[src/components/header.tsx] 要約
+Header | 説明 | view
+  > useCart
+  > useCart.countItems
+  > OrdersPage | navigate | <Link href="/orders">注文 {count}</Link>
+[src/components/order-list.tsx] 要約
+OrderList | 説明 | view
+  > useOrders
+  > OrderList.handleSubmit | press
+  > useOrders.reload | press
+  > OrderRow | show
+  > OrderList.handleSelect | register
+OrderList.handleSelect | 説明
+  > OrderPage | navigate | router.push(`/orders/${id}`);
+.handleSubmit | 説明
+  > useOrders.createOrder
+OrderRow | 説明 | view
+  > formatPrice
+  > OrderList.handleSelect | notify | <button onClick={() => onSelect(order.id)}>{formatPrice(order.price)}<
+[src/hooks/use-orders.ts] 要約
+useOrders | 説明
+  > useOrders.createOrder
+  > useOrders.deleteOrder
+  > useOrders.reload
+useOrders.reload | 説明
+  > GET | request | const response = await fetch("/api/orders");
+.createOrder | 説明
+  > .reload
+  > POST | request
+.deleteOrder | 説明
+  > DELETE | request
+[src/lib/auth.ts] 要約
+withAuth | 説明
+  > isSignedIn
+isSignedIn | 説明
+[src/lib/format.ts] 要約
+formatPrice | 説明
+  > addCommas
+addCommas | 説明
+[src/lib/memory-store.ts] 要約
+MemoryStore.read | 説明
+.write | 説明
+[src/lib/order-repository.ts] 要約
+Store.read | 説明
+  > MemoryStore.read | impl
+.write | 説明
+  > MemoryStore.write | impl
+OrderRepository.OrderRepository | 説明 | | constructor(private readonly store: Store) {}
+.findAll | 説明
+  > Store.read
+.add | 説明
+  > .findAll
+  > .save
+.remove | 説明
+  > .findAll
+  > .save
+.save | 説明
+  > Store.write
+[src/lib/orders.ts] 要約
+トップレベル | 説明
+  > OrderRepository.OrderRepository
+fetchOrders | 説明
+  > OrderRepository.findAll
+findOrder | 説明
+  > fetchOrders
+saveOrder | 説明
+  > OrderRepository.add
+[src/stores/cart.ts] 要約
+useCart | 説明
+useCart.addItem | 説明
+  > normalizeId
+.countItems | 説明
+normalizeId | 説明

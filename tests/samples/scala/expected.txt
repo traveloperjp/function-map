@@ -1,0 +1,13 @@
+# 関数 | 始まる行、呼ぶ関数 -> 呼ばれる関数 | 種類 | 呼び出しの行
+Order.scala#Order.applyTax | 14
+Order.scala#Order.parseOrder | 16
+Order.scala#Order.parsePrice | 22
+Order.scala#Order.price | 10
+Order.scala#Priced.formatPrice | 6
+Order.scala#Priced.label | 5
+Order.scala#Priced.price | 4
+Order.scala#Order.parseOrder -> Order.scala#Order.parsePrice | call | 19
+Order.scala#Order.price -> Order.scala#Order.applyTax | call | 10
+Order.scala#Priced.label -> Order.scala#Priced.formatPrice | call | 5
+Order.scala#Priced.label -> Order.scala#Priced.price | call | 5
+Order.scala#Priced.price -> Order.scala#Order.price | impl | 4

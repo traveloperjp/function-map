@@ -1,0 +1,6 @@
+# 関数 | 始まる行、呼ぶ関数 -> 呼ばれる関数 | 種類 | 呼び出しの行
+queue.c#grow_queue | 16
+queue.c#queue_create | 7
+queue.c#queue_push | 22
+queue.c#queue_create -> queue.c#grow_queue | call | 12
+queue.c#queue_push -> queue.c#grow_queue | call | 25

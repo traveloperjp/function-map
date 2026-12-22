@@ -1,0 +1,19 @@
+# 関数 | 始まる行、呼ぶ関数 -> 呼ばれる関数 | 種類 | 呼び出しの行
+src/lib/OrderForm.svelte#OrderForm | 1
+src/lib/OrderForm.svelte#OrderForm.remove | 28
+src/lib/OrderForm.svelte#OrderForm.submit | 13
+src/lib/OrderForm.svelte#OrderForm.sumPrices | 9
+src/lib/OrderRow.svelte#OrderRow | 1
+src/lib/OrderRow.svelte#OrderRow.describe | 8
+src/lib/orders.ts#addOrder | 1
+src/lib/orders.ts#formatPrice | 9
+src/lib/orders.ts#save | 5
+src/lib/OrderForm.svelte#OrderForm -> src/lib/OrderForm.svelte#OrderForm.remove | event | 22
+src/lib/OrderForm.svelte#OrderForm -> src/lib/OrderForm.svelte#OrderForm.submit | press | 20
+src/lib/OrderForm.svelte#OrderForm -> src/lib/OrderForm.svelte#OrderForm.sumPrices | call | 7
+src/lib/OrderForm.svelte#OrderForm -> src/lib/OrderRow.svelte#OrderRow | show | 2
+src/lib/OrderForm.svelte#OrderForm -> src/lib/orders.ts#formatPrice | call | 3
+src/lib/OrderForm.svelte#OrderForm.submit -> src/lib/orders.ts#addOrder | call | 14
+src/lib/OrderRow.svelte#OrderRow -> src/lib/OrderRow.svelte#OrderRow.describe | call | 6
+src/lib/OrderRow.svelte#OrderRow.describe -> src/lib/orders.ts#formatPrice | call | 9
+src/lib/orders.ts#addOrder -> src/lib/orders.ts#save | call | 2

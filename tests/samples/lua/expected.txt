@@ -1,0 +1,7 @@
+# 関数 | 始まる行、呼ぶ関数 -> 呼ばれる関数 | 種類 | 呼び出しの行
+order.lua#Order.new | 4
+order.lua#Order.reset_items | 11
+order.lua#Order.total | 19
+order.lua#apply_tax | 15
+order.lua#Order.new -> order.lua#Order.reset_items | call | 7
+order.lua#Order.total -> order.lua#apply_tax | call | 22

@@ -1,0 +1,28 @@
+# 関数 | 始まる行、呼ぶ関数 -> 呼ばれる関数 | 種類 | 呼び出しの行
+OrdersController.cs#GET /api/orders/{id} | 16
+OrdersController.cs#IOrderService.FindOrderAsync | 32
+OrdersController.cs#IOrderService.PlaceOrderAsync | 33
+OrdersController.cs#Order.CalculateTotal | 75
+OrdersController.cs#Order.Order | 67
+OrdersController.cs#Order.Shipping | 81
+OrdersController.cs#OrderService.FindOrderAsync | 40
+OrdersController.cs#OrderService.NotifyShopAsync | 62
+OrdersController.cs#OrderService.PlaceOrderAsync | 45
+OrdersController.cs#OrderService.Validate | 54
+OrdersController.cs#OrdersController.Create | 24
+OrdersController.cs#OrdersController.OrdersController | 11
+OrdersController.cs#OrdersController.Show | 17
+OrdersController.cs#OrdersController.ToView | 26
+OrdersController.cs#POST /api/orders | 23
+OrdersController.cs#GET /api/orders/{id} -> OrdersController.cs#OrdersController.Show | call | 17
+OrdersController.cs#IOrderService.FindOrderAsync -> OrdersController.cs#OrderService.FindOrderAsync | impl | 32
+OrdersController.cs#IOrderService.PlaceOrderAsync -> OrdersController.cs#OrderService.PlaceOrderAsync | impl | 33
+OrdersController.cs#Order.CalculateTotal -> OrdersController.cs#Order.Shipping | call | 78
+OrdersController.cs#OrderService.PlaceOrderAsync -> OrdersController.cs#Order.Order | call | 45
+OrdersController.cs#OrderService.PlaceOrderAsync -> OrdersController.cs#OrderService.NotifyShopAsync | call | 50
+OrdersController.cs#OrderService.PlaceOrderAsync -> OrdersController.cs#OrderService.Validate | call | 47
+OrdersController.cs#OrdersController.Create -> OrdersController.cs#IOrderService.PlaceOrderAsync | call | 24
+OrdersController.cs#OrdersController.Show -> OrdersController.cs#IOrderService.FindOrderAsync | call | 19
+OrdersController.cs#OrdersController.Show -> OrdersController.cs#OrdersController.ToView | call | 20
+OrdersController.cs#OrdersController.ToView -> OrdersController.cs#Order.CalculateTotal | call | 27
+OrdersController.cs#POST /api/orders -> OrdersController.cs#OrdersController.Create | call | 24

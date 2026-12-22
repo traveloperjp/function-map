@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>__NAME__ 関数の関連図</title>
+<style>
+:root{color-scheme:light dark;--paper:light-dark(#fafafa,#161616);--card:light-dark(#fff,#202020);--ink:light-dark(#1e1e1e,#f1f1f1);--sub:light-dark(#5c5c5c,#b0b0b0);--line:light-dark(#dedede,#3a3a3a);--link:light-dark(#a3a3a3,#6d6d6d);--accent:light-dark(#d81f1e,#ff6461);--tint:light-dark(#fdeceb,#3a2020);--diff:light-dark(#e0a800,#f0c030);--diff-tint:light-dark(#fff6d2,#3b3210)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 "Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Sans",system-ui,sans-serif;overflow-x:clip}
+main{max-width:1240px;margin:auto;padding:36px clamp(16px,4vw,48px) 96px}
+h1{font-size:clamp(28px,4.4vw,40px);line-height:1.2;font-weight:500;margin:0 0 10px}
+h2{font-size:24px;line-height:1.35;font-weight:500;margin:0 0 6px}
+h3{font-size:18px;font-weight:700;margin:0}
+p{margin:0;max-width:44em}
+section{margin-top:64px}
+.note{color:var(--sub);font-size:14px}
+code,.function{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;overflow-wrap:anywhere}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.scroll{overflow-x:auto;margin-top:20px}
+[hidden]{display:none!important}
+.icon{display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:12px;background:none}
+.icon:enabled:hover{background:var(--line)}
+.icon:disabled{color:var(--line);cursor:default}
+.icon svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* 最終更新とコミットごとの差分 */
+#version-toggle{display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;margin-left:-10px;padding:6px 10px;border:0;border-radius:10px;background:none;color:var(--sub);font-size:14px;text-align:left}
+#version-toggle:hover,#version-toggle[aria-expanded=true]{background:var(--card);color:var(--ink)}
+#version-toggle::after{content:"";width:7px;height:7px;border:solid currentColor;border-width:1.5px 1.5px 0 0;transform:translateY(-1px) rotate(45deg)}
+#version-panel{position:fixed;inset:12px 12px 12px auto;flex-direction:column;width:min(400px,calc(100vw - 48px));height:auto;margin:0;padding:0;border:1px solid var(--line);border-radius:18px;background:var(--card);color:var(--ink);box-shadow:0 12px 40px rgb(0 0 0/.2);overflow:hidden;transform:translateX(calc(100% + 24px));transition:transform .32s cubic-bezier(.2,0,0,1),display .32s allow-discrete,overlay .32s allow-discrete}
+#version-panel:popover-open{display:flex;transform:none}
+@starting-style{#version-panel:popover-open{transform:translateX(calc(100% + 24px))}}
+#version-panel header{display:flex;align-items:center;justify-content:space-between;padding:12px 10px 8px 20px}
+#version-panel h2{margin:0;font-size:18px}
+#version-panel>.note{padding:4px 20px 20px}
+#version-list{flex:0 1 auto;list-style:none;margin:0;padding:0 10px 14px;overflow-y:auto;overscroll-behavior:contain}
+.version{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:2px 12px;width:100%;padding:10px;border:0;border-radius:10px;background:none;text-align:left;font-size:14px}
+.version:enabled:hover{background:var(--paper)}
+.version:disabled{color:inherit;cursor:default}
+.version[aria-pressed=true]{background:var(--diff-tint);box-shadow:inset 0 0 0 2px var(--diff)}
+.version :is(.subject,.counts){grid-column:1/-1}
+.version :is(time,.counts){color:var(--sub);font-size:13px}
+.version-changes{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .3s cubic-bezier(.2,0,0,1),visibility .3s}
+.version[aria-pressed=true]+.version-changes{grid-template-rows:1fr;visibility:visible}
+.version-changes>div{overflow:hidden;padding:0 10px}
+.version-changes h4{margin:12px 0 4px;font-size:14px}
+.version-changes ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.version-changes ul:last-child{padding-bottom:16px}
+#version-status{position:fixed;z-index:9;left:50%;bottom:20px;transform:translateX(-50%);display:flex;align-items:center;gap:8px;max-width:calc(100vw - 32px);padding:8px 8px 8px 18px;border-radius:26px;background:var(--ink);color:var(--paper);font-size:14px;white-space:nowrap}
+#version-status span{margin-right:6px}
+#version-status button{min-height:36px;padding:0 14px;border:0;border-radius:18px;background:var(--paper);color:var(--ink)}
+
+#hint{position:fixed;inset:auto;width:max-content;max-width:min(320px,calc(100vw - 24px));margin:0;padding:5px 10px;border:0;border-radius:8px;background:var(--ink);color:var(--paper);font-size:13px;line-height:1.5;pointer-events:none;animation:appear .12s}
+
+/* 全体のつながり */
+#overview svg{display:block;width:100%;min-width:900px;height:auto}
+#overview rect{fill:var(--card);stroke:var(--ink);stroke-width:1.2}
+#overview a:hover rect,#overview a:focus-visible rect{stroke:var(--accent);stroke-width:2.2}
+#overview a.has-changes rect{stroke:var(--diff);stroke-width:3;fill:var(--diff-tint)}
+#overview text{fill:var(--ink);font-size:14px}
+#overview .title{font-weight:700}
+#overview .name{font:700 14px ui-monospace,SFMono-Regular,Menlo,monospace}
+#overview .part{font:12.5px ui-monospace,SFMono-Regular,Menlo,"Hiragino Maru Gothic ProN","Hiragino Sans",monospace}
+#overview .faint,#overview .label{fill:var(--sub);font-size:13px}
+#overview path{fill:none;stroke:var(--ink);stroke-width:1.4}
+#overview .divider{stroke:var(--line)}
+#overview marker path{fill:context-stroke;stroke:none}
+#overview .label{paint-order:stroke;stroke:var(--paper);stroke-width:5px;stroke-linejoin:round}
+#overview.tracing .edge{stroke:var(--line)}
+#overview.tracing .edge.active{stroke:var(--accent);stroke-width:2}
+
+/* 主な流れ */
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 22px}
+.tabs button{min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:22px;background:var(--card)}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.tabs button.has-changes{box-shadow:0 0 0 2px var(--diff)}
+.tree,.tree ul{list-style:none;margin:0;padding:0}
+#flow-steps{margin-top:18px;min-width:760px}
+#flow-steps ul{margin-left:13px}
+#flow-steps li{position:relative;padding:4px 0 0 28px}
+#flow-steps>li{padding-left:0;margin-top:16px}
+#flow-steps ul>li::before{content:"";position:absolute;left:0;top:0;bottom:0;border-left:1.5px solid var(--link)}
+#flow-steps ul>li:last-child::before{bottom:auto;height:21px}
+#flow-steps ul>li::after{content:"";position:absolute;left:0;top:20px;width:22px;border-top:1.5px solid var(--link)}
+#flow-steps ul>li.dashed::after{border-top-style:dashed}
+.step{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;padding:3px 0}
+.step .function{width:auto;border-color:var(--line);background:var(--card)}
+#flow-steps>li>.step .function{border-color:var(--ink)}
+.step .function:hover{border-color:var(--accent)}
+.step .path{color:var(--sub);font-size:13px}
+.step.absent{opacity:.35}
+
+/* 関数 */
+.function{display:block;width:100%;padding:4px 8px;border:1.5px solid transparent;border-radius:8px;background:none;text-align:left;line-height:1.45}
+.function:hover{background:var(--tint)}
+.function[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+code i,.function i{font-style:normal;color:var(--sub)}
+.function .summary{display:block;color:var(--sub);font:13px/1.5 "Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif}
+.function[aria-pressed=true] :is(i,.summary){color:inherit}
+.function[aria-pressed=true] .summary{opacity:.8}
+.tag{display:inline-block;margin-left:8px;padding:0 7px;border-radius:6px;background:var(--tint);color:var(--accent);font:500 12px/1.6 "Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif;white-space:nowrap}
+.step>.tag{margin-left:0}
+.function:is(.added,.changed),.step .function:is(.added,.changed),#flow-steps>li>.step .function:is(.added,.changed){border-color:var(--diff)}
+.function:is(.added,.changed):not([aria-pressed=true]){background:var(--diff-tint)}
+.function.changed{border-style:dashed}
+.function.removed{border:1.5px dashed var(--link)}
+.function.removed:not([aria-pressed=true]){color:var(--sub)}
+.function.removed[aria-pressed=true] :is(.name,i){color:inherit}
+.function.removed .name{text-decoration:line-through}
+.tag.mark{background:var(--diff);color:#1e1e1e}
+.tag.mark{background:var(--line);color:var(--ink)}
+
+/* ファイルごとのつながり */
+#files{min-height:100vh}
+.controls{display:flex;flex-wrap:wrap;gap:12px;margin:14px 0 0}
+.visits{display:flex;margin-left:-8px}
+.search{position:relative;flex:1 1 200px}
+.controls input[type=search],.controls select{width:100%;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.controls select{flex:1 1 240px}
+.controls label{display:flex;align-items:center;gap:8px;min-height:44px}
+.controls input[type=checkbox]{width:20px;height:20px;accent-color:var(--accent)}
+#matches{position:absolute;z-index:8;top:50px;left:0;right:0;max-height:min(420px,60vh);overflow-y:auto;padding:6px;border:1px solid var(--line);border-radius:12px;background:var(--card);box-shadow:0 8px 24px rgb(0 0 0/.14)}
+#matches:empty{display:none}
+#matches button{display:block;width:100%;padding:8px 10px;border:0;border-radius:8px;background:none;text-align:left}
+#matches button:hover,#matches button:focus-visible{background:var(--tint)}
+#matches small{display:block;color:var(--sub);font-size:13px;line-height:1.5}
+#matches .note{padding:6px 10px}
+#map-scroll{overflow-y:hidden}
+#map{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr) minmax(0,1fr);gap:72px;min-width:940px;align-items:start;padding:4px 2px 12px}
+#map>svg{position:absolute;z-index:1;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.link{fill:none;stroke:var(--link);stroke-width:1.1;opacity:.6;marker-end:url(#tip);animation:appear .25s .2s backwards}
+.link.kept,.leaving .link{animation:none}
+.link.dashed{stroke-dasharray:5 4}
+.tracing .link{opacity:.1}
+.link.active,.tracing .link.active{stroke:var(--accent);stroke-width:1.8;opacity:1;marker-end:url(#tip-active)}
+.link.added{stroke:var(--diff);stroke-width:2.4;opacity:1;marker-end:url(#tip-added)}
+.link.removed{stroke:var(--sub);stroke-dasharray:1.5 5;stroke-width:2;opacity:.8;marker-end:url(#tip)}
+#tip path{fill:var(--link)}
+#tip-active path{fill:var(--accent)}
+#tip-added path{fill:var(--diff)}
+@keyframes appear{from{opacity:0}}
+.column{display:grid;gap:14px}
+.column>h4{margin:0;min-height:1.65em;font-size:14px;font-weight:500;color:var(--sub);overflow-wrap:anywhere}
+.card{position:relative;padding:8px}
+.frame{position:absolute;top:0;left:0;width:100%;height:100%;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.center .frame{border-color:var(--ink)}
+.card>:not(.frame),.leaving{position:relative;z-index:2}
+.leaving{position:absolute;margin:0;pointer-events:none}
+.leaving.frame{z-index:0}
+.file{display:block;width:100%;padding:3px 8px;border:0;background:none;text-align:left;font-size:14px;font-weight:700}
+button.file:hover{color:var(--accent)}
+.center .file{font-size:17px}
+.file-summary{padding:0 8px 8px}
+.type{padding:10px 8px 2px;font-size:14px;font-weight:700}
+.map-tree ul{margin-left:17px}
+.map-tree li{position:relative;padding-top:2px}
+.map-tree ul>li{padding-left:18px}
+.map-tree ul>li::before{content:"";position:absolute;left:0;top:0;bottom:0;border-left:1.3px solid var(--link)}
+.map-tree ul>li:last-child::before{bottom:auto;height:17px}
+.map-tree ul>li::after{content:"";position:absolute;left:0;top:16px;width:16px;border-top:1.3px solid var(--link)}
+.map-tree ul>li::before,.map-tree ul>li::after{animation:appear .25s .2s backwards}
+.map-tree .again{color:var(--sub)}
+.others{margin-top:10px;padding-top:8px;border-top:1px solid var(--line)}
+.line-number{float:right;margin-left:8px;opacity:.7}
+@media(prefers-reduced-motion:reduce){*,::before,::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<h1>__NAME__ 関数の関連図</h1>
+<button id="version-toggle" popovertarget="version-panel"></button>
+
+<section id="overview">
+<h2>全体のつながり</h2>
+<div class="scroll">
+__OVERVIEW__
+</div>
+</section>
+
+<section id="flows">
+<h2>主な流れ</h2>
+<div class="tabs" id="flow-tabs"></div>
+<h3 id="flow-title"></h3>
+<p id="flow-summary"></p>
+<div class="scroll" id="flow-scroll"><ul class="tree" id="flow-steps"></ul></div>
+</section>
+
+<section id="files">
+<h2>ファイルごとのつながり</h2>
+<div class="controls">
+<div class="visits">
+<button class="icon" id="visit-back" aria-label="戻る" title="戻る" disabled><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4L6.5 10L12.5 16"/></svg></button>
+<button class="icon" id="visit-forward" aria-label="進む" title="進む" disabled><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4L13.5 10L7.5 16"/></svg></button>
+</div>
+<div class="search"><input type="search" id="function-search" placeholder="関数名・型名・説明でさがす" aria-label="関数名・型名・説明でさがす" autocomplete="off"><div id="matches"></div></div>
+<select id="file-choice" aria-label="ファイルを選ぶ"></select>
+<label id="property-choice"><input type="checkbox" id="property-visibility"> 算出プロパティも表示</label>
+</div>
+<div class="scroll" id="map-scroll"><div id="map"></div></div>
+</section>
+</main>
+<div id="version-panel" popover role="dialog" aria-labelledby="version-heading">
+<header><h2 id="version-heading">更新履歴</h2>
+<button class="icon" popovertarget="version-panel" popovertargetaction="hide" aria-label="閉じる"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5L15 15M15 5L5 15"/></svg></button></header>
+<ol id="version-list"></ol>
+<p class="note" id="version-note">比べられるコミットがまだないため、差分はありません。</p>
+</div>
+<div id="hint" popover="manual" role="tooltip"></div>
+<div id="version-status" role="status" hidden></div>
+<script type="application/json" id="connections">__CONNECTIONS__</script>
+<script>
+__SCRIPT__
+</script>
+</body>
+</html>

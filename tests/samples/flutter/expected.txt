@@ -1,0 +1,23 @@
+# 関数 | 始まる行、呼ぶ関数 -> 呼ばれる関数 | 種類 | 呼び出しの行
+order_page.dart#OrderPage.createState | 19
+order_page.dart#OrderStore.addPrice | 57
+order_page.dart#OrderStore.fetchPrices | 55
+order_page.dart#ShopApp.build | 9
+order_page.dart#_OrderPageState._addOrder | 46
+order_page.dart#_OrderPageState._buildRow | 44
+order_page.dart#_OrderPageState._reloadOrders | 31
+order_page.dart#_OrderPageState.build | 37
+order_page.dart#_OrderPageState.initState | 26
+order_page.dart#formatPrice | 62
+order_page.dart#main | 3
+order_page.dart#OrderPage.createState -> order_page.dart#_OrderPageState.initState | call | 19
+order_page.dart#ShopApp.build -> order_page.dart#_OrderPageState.build | show | 10
+order_page.dart#_OrderPageState._addOrder -> order_page.dart#OrderStore.addPrice | call | 47
+order_page.dart#_OrderPageState._addOrder -> order_page.dart#_OrderPageState._reloadOrders | call | 48
+order_page.dart#_OrderPageState._buildRow -> order_page.dart#formatPrice | call | 44
+order_page.dart#_OrderPageState._reloadOrders -> order_page.dart#OrderStore.fetchPrices | call | 32
+order_page.dart#_OrderPageState._reloadOrders -> order_page.dart#_OrderPageState.build | event | 33
+order_page.dart#_OrderPageState.build -> order_page.dart#_OrderPageState._addOrder | press | 39
+order_page.dart#_OrderPageState.build -> order_page.dart#_OrderPageState._buildRow | call | 40
+order_page.dart#_OrderPageState.initState -> order_page.dart#_OrderPageState._reloadOrders | call | 28
+order_page.dart#main -> order_page.dart#ShopApp.build | show | 3

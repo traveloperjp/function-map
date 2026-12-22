@@ -1,0 +1,41 @@
+# 関数 | 始まる行、呼ぶ関数 -> 呼ばれる関数 | 種類 | 呼び出しの行
+shop/mailer.py#build_text | 6
+shop/mailer.py#send_receipt | 1
+shop/main.py#create_order | 21
+shop/main.py#get_service | 11
+shop/main.py#list_orders | 16
+shop/main.py#トップレベル | 1
+shop/orders.py#Order.parse | 17
+shop/orders.py#Order.total | 12
+shop/orders.py#OrderService.__init__ | 26
+shop/orders.py#OrderService.find_recent | 29
+shop/orders.py#OrderService.place | 33
+shop/orders.py#_to_price | 21
+shop/store.py#JsonStore.__init__ | 18
+shop/store.py#JsonStore._read_rows | 29
+shop/store.py#JsonStore.load | 21
+shop/store.py#JsonStore.save | 26
+shop/store.py#Store.load | 12
+shop/store.py#Store.save | 14
+shop/mailer.py#send_receipt -> shop/mailer.py#build_text | call | 2
+shop/main.py#create_order -> shop/mailer.py#send_receipt | call | 23
+shop/main.py#create_order -> shop/main.py#get_service | call | 21
+shop/main.py#create_order -> shop/orders.py#Order.parse | call | 22
+shop/main.py#create_order -> shop/orders.py#Order.total | call | 24
+shop/main.py#create_order -> shop/orders.py#OrderService.place | call | 22
+shop/main.py#get_service -> shop/orders.py#OrderService.__init__ | call | 11
+shop/main.py#get_service -> shop/store.py#JsonStore.__init__ | call | 12
+shop/main.py#list_orders -> shop/main.py#get_service | call | 16
+shop/main.py#list_orders -> shop/orders.py#Order.total | call | 17
+shop/main.py#list_orders -> shop/orders.py#OrderService.find_recent | call | 17
+shop/main.py#トップレベル -> shop/main.py#get_service | call | 31
+shop/main.py#トップレベル -> shop/orders.py#OrderService.find_recent | call | 31
+shop/orders.py#Order.parse -> shop/orders.py#_to_price | call | 18
+shop/orders.py#OrderService.find_recent -> shop/orders.py#Order.total | call | 31
+shop/orders.py#OrderService.find_recent -> shop/store.py#Store.load | call | 30
+shop/orders.py#OrderService.place -> shop/orders.py#OrderService.find_recent | call | 34
+shop/orders.py#OrderService.place -> shop/store.py#Store.save | call | 34
+shop/store.py#JsonStore.load -> shop/orders.py#Order.parse | call | 24
+shop/store.py#JsonStore.load -> shop/store.py#JsonStore._read_rows | call | 24
+shop/store.py#Store.load -> shop/store.py#JsonStore.load | impl | 12
+shop/store.py#Store.save -> shop/store.py#JsonStore.save | impl | 14

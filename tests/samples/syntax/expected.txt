@@ -1,0 +1,139 @@
+# 関数 | 始まる行、呼ぶ関数 -> 呼ばれる関数 | 種類 | 呼び出しの行
+go/pipeline.go#Bus.Emit | 43
+go/pipeline.go#Bus.On | 37
+go/pipeline.go#Bus.handleStart | 95
+go/pipeline.go#Event.format | 64
+go/pipeline.go#Logger.Print | 25
+go/pipeline.go#Map | 73
+go/pipeline.go#NewBus | 33
+go/pipeline.go#Start | 81
+go/pipeline.go#Sum | 66
+go/pipeline.go#check | 97
+go/pipeline.go#countLetters | 99
+go/pipeline.go#newError | 60
+go/pipeline.go#wrap | 62
+go/pipeline.go#トップレベル | 1
+java/Pipeline.java#Builder.build | 76
+java/Pipeline.java#Builder.name | 74
+java/Pipeline.java#Mode.Mode | 66
+java/Pipeline.java#Mode.isIdle | 61
+java/Pipeline.java#Pipeline.Pipeline | 15
+java/Pipeline.java#Pipeline.close | 58
+java/Pipeline.java#Pipeline.count | 51
+java/Pipeline.java#Pipeline.identity | 20
+java/Pipeline.java#Pipeline.isSkipped | 39
+java/Pipeline.java#Pipeline.logClose | 53
+java/Pipeline.java#Pipeline.main | 79
+java/Pipeline.java#Pipeline.run | 28
+java/Pipeline.java#Pipeline.then | 24
+java/Pipeline.java#Texts.describe | 91
+java/Pipeline.java#Texts.name | 93
+java/Pipeline.java#Texts.quote | 89
+kotlin/Shapes.kt#Box.init | 20
+kotlin/Shapes.kt#Box.scale | 25
+kotlin/Shapes.kt#Canvas.create | 77
+kotlin/Shapes.kt#Canvas.describe | 54
+kotlin/Shapes.kt#Canvas.formatSize | 70
+kotlin/Shapes.kt#Canvas.init | 43
+kotlin/Shapes.kt#Canvas.largest | 66
+kotlin/Shapes.kt#Canvas.plusAssign | 48
+kotlin/Shapes.kt#Canvas.report | 68
+kotlin/Shapes.kt#Canvas.total | 61
+kotlin/Shapes.kt#Circle.area | 15
+kotlin/Shapes.kt#Circle.scale | 16
+kotlin/Shapes.kt#Double.squared | 34
+kotlin/Shapes.kt#Empty.scale | 30
+kotlin/Shapes.kt#List.pick | 36
+kotlin/Shapes.kt#Shape.scale | 12
+kotlin/Shapes.kt#draw | 90
+kotlin/Shapes.kt#log | 39
+kotlin/Shapes.kt#main | 81
+kotlin/Shapes.kt#total.round | 62
+php/Cart.php#Audited.__construct | 13
+php/Cart.php#BaseCart.__construct | 49
+php/Cart.php#BaseCart.empty | 59
+php/Cart.php#BaseCart.touch | 54
+php/Cart.php#Cart.add | 71
+php/Cart.php#Cart.compare | 96
+php/Cart.php#Cart.describeLimit | 100
+php/Cart.php#Cart.line | 94
+php/Cart.php#Cart.summary | 85
+php/Cart.php#Cart.withTax | 98
+php/Cart.php#CountsItems.count | 41
+php/Cart.php#CountsItems.touch | 43
+php/Cart.php#Status.decorate | 29
+php/Cart.php#Status.fromRequest | 31
+php/Cart.php#Status.label | 21
+php/Cart.php#make_cart | 103
+php/Cart.php#make_cart.handle | 106
+php/helpers.php#format_price | 6
+php/helpers.php#write_log | 12
+go/pipeline.go#Bus.Emit -> go/pipeline.go#Event.format | call | 54
+go/pipeline.go#Bus.Emit -> go/pipeline.go#Logger.Print | call | 54
+go/pipeline.go#Bus.Emit -> go/pipeline.go#wrap | call | 46
+go/pipeline.go#Bus.handleStart -> go/pipeline.go#check | call | 95
+go/pipeline.go#Map -> go/pipeline.go#countLetters | notify | 76
+go/pipeline.go#Start -> go/pipeline.go#Bus.Emit | call | 90
+go/pipeline.go#Start -> go/pipeline.go#Bus.On | call | 83
+go/pipeline.go#Start -> go/pipeline.go#Bus.handleStart | call | 83
+go/pipeline.go#Start -> go/pipeline.go#Logger.Print | call | 88
+go/pipeline.go#Start -> go/pipeline.go#Map | call | 85
+go/pipeline.go#Start -> go/pipeline.go#NewBus | call | 82
+go/pipeline.go#Start -> go/pipeline.go#Sum | call | 86
+go/pipeline.go#Start -> go/pipeline.go#check | call | 84
+go/pipeline.go#Start -> go/pipeline.go#countLetters | register | 85
+go/pipeline.go#トップレベル -> go/pipeline.go#newError | call | 58
+java/Pipeline.java#Builder.build -> java/Pipeline.java#Pipeline.identity | call | 76
+java/Pipeline.java#Builder.build -> java/Pipeline.java#Pipeline.then | call | 76
+java/Pipeline.java#Builder.build -> java/Pipeline.java#Texts.quote | call | 76
+java/Pipeline.java#Pipeline.identity -> java/Pipeline.java#Pipeline.Pipeline | call | 20
+java/Pipeline.java#Pipeline.identity -> java/Pipeline.java#Pipeline.logClose | call | 21
+java/Pipeline.java#Pipeline.isSkipped -> java/Pipeline.java#Mode.isIdle | call | 46
+java/Pipeline.java#Pipeline.isSkipped -> java/Pipeline.java#Pipeline.count | call | 43
+java/Pipeline.java#Pipeline.isSkipped -> java/Pipeline.java#Texts.quote | call | 43
+java/Pipeline.java#Pipeline.main -> java/Pipeline.java#Builder.build | call | 80
+java/Pipeline.java#Pipeline.main -> java/Pipeline.java#Builder.name | call | 80
+java/Pipeline.java#Pipeline.main -> java/Pipeline.java#Pipeline.run | call | 81
+java/Pipeline.java#Pipeline.run -> java/Pipeline.java#Pipeline.isSkipped | call | 32
+java/Pipeline.java#Pipeline.then -> java/Pipeline.java#Pipeline.Pipeline | call | 24
+java/Pipeline.java#Pipeline.then -> java/Pipeline.java#Pipeline.close | call | 25
+java/Pipeline.java#Texts.describe -> java/Pipeline.java#Texts.name | call | 91
+java/Pipeline.java#Texts.describe -> java/Pipeline.java#Texts.quote | call | 91
+kotlin/Shapes.kt#Box.init -> kotlin/Shapes.kt#log | call | 21
+kotlin/Shapes.kt#Canvas.create -> kotlin/Shapes.kt#Canvas.init | call | 77
+kotlin/Shapes.kt#Canvas.create -> kotlin/Shapes.kt#log | call | 77
+kotlin/Shapes.kt#Canvas.describe -> kotlin/Shapes.kt#Canvas.formatSize | call | 57
+kotlin/Shapes.kt#Canvas.describe -> kotlin/Shapes.kt#Double.squared | call | 55
+kotlin/Shapes.kt#Canvas.init -> kotlin/Shapes.kt#Canvas.report | call | 45
+kotlin/Shapes.kt#Canvas.largest -> kotlin/Shapes.kt#Shape.scale | call | 66
+kotlin/Shapes.kt#Canvas.report -> kotlin/Shapes.kt#log | call | 68
+kotlin/Shapes.kt#Canvas.total -> kotlin/Shapes.kt#total.round | call | 63
+kotlin/Shapes.kt#Circle.area -> kotlin/Shapes.kt#Double.squared | call | 15
+kotlin/Shapes.kt#Shape.scale -> kotlin/Shapes.kt#Box.scale | impl | 12
+kotlin/Shapes.kt#Shape.scale -> kotlin/Shapes.kt#Circle.scale | impl | 12
+kotlin/Shapes.kt#Shape.scale -> kotlin/Shapes.kt#Empty.scale | impl | 12
+kotlin/Shapes.kt#draw -> kotlin/Shapes.kt#Canvas.largest | call | 90
+kotlin/Shapes.kt#main -> kotlin/Shapes.kt#Box.init | call | 84
+kotlin/Shapes.kt#main -> kotlin/Shapes.kt#Canvas.create | call | 82
+kotlin/Shapes.kt#main -> kotlin/Shapes.kt#Canvas.describe | call | 84
+kotlin/Shapes.kt#main -> kotlin/Shapes.kt#Canvas.total | call | 85
+kotlin/Shapes.kt#main -> kotlin/Shapes.kt#List.pick | call | 86
+kotlin/Shapes.kt#main -> kotlin/Shapes.kt#draw | call | 87
+php/Cart.php#BaseCart.__construct -> php/Cart.php#Status.fromRequest | call | 51
+php/Cart.php#BaseCart.empty -> php/Cart.php#BaseCart.__construct | call | 61
+php/Cart.php#BaseCart.touch -> php/helpers.php#write_log | call | 56
+php/Cart.php#Cart.add -> php/Cart.php#BaseCart.touch | call | 80
+php/Cart.php#Cart.add -> php/Cart.php#Cart.describeLimit | call | 75
+php/Cart.php#Cart.add -> php/Cart.php#Cart.withTax | call | 78
+php/Cart.php#Cart.add -> php/Cart.php#CountsItems.count | call | 73
+php/Cart.php#Cart.summary -> php/Cart.php#Cart.compare | call | 88
+php/Cart.php#Cart.summary -> php/Cart.php#Cart.line | call | 87
+php/Cart.php#Cart.summary -> php/Cart.php#CountsItems.count | call | 91
+php/Cart.php#Cart.summary -> php/Cart.php#Status.label | call | 89
+php/Cart.php#Cart.summary -> php/helpers.php#format_price | call | 91
+php/Cart.php#Status.label -> php/Cart.php#Status.decorate | call | 24
+php/Cart.php#make_cart -> php/Cart.php#BaseCart.__construct | call | 109
+php/Cart.php#make_cart -> php/Cart.php#BaseCart.empty | call | 108
+php/Cart.php#make_cart -> php/Cart.php#Cart.add | call | 108
+php/Cart.php#make_cart -> php/Cart.php#make_cart.handle | call | 111
+php/Cart.php#make_cart.handle -> php/Cart.php#Cart.summary | call | 106

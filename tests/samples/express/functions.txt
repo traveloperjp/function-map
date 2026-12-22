@@ -1,0 +1,47 @@
+[src/client.js] 要約
+loadOrders | 説明
+  > GET /api/orders | request | const response = await fetch('/api/orders');
+deleteOrder | 説明
+  > DELETE /api/orders/:id | request | await fetch(`/api/orders/${id}`, { method: 'DELETE' });
+[src/hono.ts] 要約
+GET /hello/:name | 説明 | route | app.get('/hello/:name', (context) => context.text(greet(context.req.pa
+  > greet
+POST /hello | 説明 | route | app.post('/hello', createGreeting);
+  > createGreeting
+greet | 説明
+createGreeting | 説明
+  > greet
+[src/middleware.js] 要約
+logRequest | 説明
+handleError | 説明
+[src/routes/orders.js] 要約
+GET /api/orders | 説明 | route | ordersRouter.get('/', listOrders);
+  > listOrders
+POST /api/orders | 説明 | route | ordersRouter.post('/', requireUser, async (request, response) => {
+  > add
+  > requireUser
+GET /api/orders/:id | 説明 | route | ordersRouter.route('/:id').get(showOrder).delete(removeOrder);
+  > showOrder
+DELETE /api/orders/:id | 説明 | route | ordersRouter.route('/:id').get(showOrder).delete(removeOrder);
+  > removeOrder
+requireUser | 説明
+listOrders | 説明
+  > findAll
+showOrder | 説明
+  > find
+removeOrder | 説明
+  > remove
+[src/server.js] 要約
+トップレベル | 説明
+  > logRequest
+  > handleError
+GET /health | 説明 | route | app.get('/health', (request, response) => response.send(describeHealth
+  > describeHealth
+describeHealth | 説明
+[src/store.js] 要約
+findAll | 説明
+find | 説明
+add | 説明
+  > createId
+remove | 説明
+createId | 説明

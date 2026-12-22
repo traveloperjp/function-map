@@ -1,0 +1,24 @@
+# 関数 | 始まる行、呼ぶ関数 -> 呼ばれる関数 | 種類 | 呼び出しの行
+app/legacy.py#build_order | 11
+app/legacy.py#show_order | 7
+app/main.py#describe_health | 15
+app/main.py#show_health | 11
+app/orders.py#list_orders | 9
+app/orders.py#remove_order | 14
+app/store.py#OrderStore.__init__ | 2
+app/store.py#OrderStore.find_all | 5
+app/store.py#OrderStore.remove | 8
+app/store.py#get_store | 12
+web/api.js#loadOrders | 3
+web/api.js#removeOrder | 4
+web/api.js#saveOrder | 5
+app/legacy.py#show_order -> app/legacy.py#build_order | call | 8
+app/main.py#show_health -> app/main.py#describe_health | call | 12
+app/orders.py#list_orders -> app/store.py#OrderStore.find_all | call | 10
+app/orders.py#list_orders -> app/store.py#get_store | call | 9
+app/orders.py#remove_order -> app/store.py#OrderStore.remove | call | 15
+app/orders.py#remove_order -> app/store.py#get_store | call | 14
+app/store.py#get_store -> app/store.py#OrderStore.__init__ | call | 12
+web/api.js#loadOrders -> app/orders.py#list_orders | request | 3
+web/api.js#removeOrder -> app/orders.py#remove_order | request | 4
+web/api.js#saveOrder -> app/legacy.py#show_order | request | 5

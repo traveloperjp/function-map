@@ -1,0 +1,29 @@
+[app/__init__.py] 要約
+[app/legacy.py] 要約
+show_order | 説明
+  > build_order
+build_order | 説明
+[app/main.py] 要約
+show_health | 説明
+  > describe_health
+describe_health | 説明
+[app/orders.py] 要約
+list_orders | 説明
+  > get_store
+  > OrderStore.find_all
+remove_order | 説明
+  > get_store
+  > OrderStore.remove
+[app/store.py] 要約
+OrderStore.__init__ | 説明
+.find_all | 説明
+.remove | 説明
+get_store | 説明
+  > OrderStore.__init__
+[web/api.js] 要約
+loadOrders | 説明
+  > list_orders | request | export const loadOrders = () => axios.get('/api/orders');
+removeOrder | 説明
+  > remove_order | request | export const removeOrder = (id) => axios.delete(`/api/orders/${id}`);
+saveOrder | 説明
+  > show_order | request | export const saveOrder = (id) => axios.post(`/legacy/orders/${id}`);

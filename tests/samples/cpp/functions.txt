@@ -1,0 +1,15 @@
+[order.cpp] 要約
+apply_tax | 説明
+Order.Order | 説明
+  > report_error
+.total | 説明
+  > apply_tax
+  > clamp_price
+report_error | 説明
+main | 説明
+  > Order.discounted
+  > Order.Order
+[order.h] 要約
+Order.discounted | 説明
+  > Order.total
+clamp_price | 説明

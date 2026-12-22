@@ -1,0 +1,87 @@
+# 関数 | 始まる行、呼ぶ関数 -> 呼ばれる関数 | 種類 | 呼び出しの行
+app/Events/OrderPlaced.php#OrderPlaced.__construct | 9
+app/Http/Controllers/OrderApiController.php#OrderApiController.__construct | 12
+app/Http/Controllers/OrderApiController.php#OrderApiController.destroy | 25
+app/Http/Controllers/OrderApiController.php#OrderApiController.index | 17
+app/Http/Controllers/OrderApiController.php#OrderApiController.show | 32
+app/Http/Controllers/OrderController.php#OrderController.__construct | 13
+app/Http/Controllers/OrderController.php#OrderController.authorizeOwner | 39
+app/Http/Controllers/OrderController.php#OrderController.index | 20
+app/Http/Controllers/OrderController.php#OrderController.show | 25
+app/Http/Controllers/OrderController.php#OrderController.store | 32
+app/Http/Controllers/ReportController.php#ReportController.__invoke | 9
+app/Http/Requests/StoreOrderRequest.php#StoreOrderRequest.authorize | 9
+app/Http/Requests/StoreOrderRequest.php#StoreOrderRequest.rules | 14
+app/Jobs/BuildReport.php#BuildReport.__construct | 13
+app/Jobs/BuildReport.php#BuildReport.handle | 17
+app/Listeners/SendOrderMail.php#SendOrderMail.buildText | 15
+app/Listeners/SendOrderMail.php#SendOrderMail.handle | 10
+app/Models/Order.php#Order.addItem | 20
+app/Models/Order.php#Order.calculateTotal | 15
+app/Models/Order.php#Order.isOwnedBy | 25
+app/Models/Order.php#Order.items | 10
+app/Models/OrderItem.php#OrderItem.calculateSubtotal | 9
+app/Providers/AppServiceProvider.php#AppServiceProvider.register | 11
+app/Repositories/EloquentOrderRepository.php#EloquentOrderRepository.delete | 19
+app/Repositories/EloquentOrderRepository.php#EloquentOrderRepository.findRecent | 9
+app/Repositories/EloquentOrderRepository.php#EloquentOrderRepository.save | 14
+app/Repositories/OrderRepository.php#OrderRepository.delete | 13
+app/Repositories/OrderRepository.php#OrderRepository.findRecent | 9
+app/Repositories/OrderRepository.php#OrderRepository.save | 11
+app/Services/OrderService.php#OrderService.__construct | 14
+app/Services/OrderService.php#OrderService.findRecentOrders | 18
+app/Services/OrderService.php#OrderService.placeOrder | 23
+resources/views/components/order-card.blade.php#components.order-card | 1
+resources/views/layouts/app.blade.php#layouts.app | 1
+resources/views/orders/index.blade.php#orders.index | 1
+resources/views/orders/show.blade.php#orders.show | 1
+resources/views/welcome.blade.php#welcome | 1
+routes/api.php#DELETE /api/orders/{id} | 6
+routes/api.php#GET /api/orders | 6
+routes/web.php#GET / | 7
+routes/web.php#GET /orders | 12
+routes/web.php#GET /orders/{order} | 13
+routes/web.php#GET /report | 17
+routes/web.php#POST /orders | 14
+app/Http/Controllers/OrderApiController.php#OrderApiController.destroy -> app/Repositories/OrderRepository.php#OrderRepository.delete | call | 27
+app/Http/Controllers/OrderApiController.php#OrderApiController.index -> app/Models/Order.php#Order.calculateTotal | call | 21
+app/Http/Controllers/OrderApiController.php#OrderApiController.index -> app/Repositories/OrderRepository.php#OrderRepository.findRecent | call | 19
+app/Http/Controllers/OrderController.php#OrderController.authorizeOwner -> app/Models/Order.php#Order.isOwnedBy | call | 41
+app/Http/Controllers/OrderController.php#OrderController.index -> app/Services/OrderService.php#OrderService.findRecentOrders | call | 22
+app/Http/Controllers/OrderController.php#OrderController.index -> resources/views/orders/index.blade.php#orders.index | show | 22
+app/Http/Controllers/OrderController.php#OrderController.show -> app/Http/Controllers/OrderController.php#OrderController.authorizeOwner | call | 27
+app/Http/Controllers/OrderController.php#OrderController.show -> resources/views/orders/show.blade.php#orders.show | show | 29
+app/Http/Controllers/OrderController.php#OrderController.store -> app/Http/Controllers/OrderController.php#OrderController.show | navigate | 36
+app/Http/Controllers/OrderController.php#OrderController.store -> app/Http/Requests/StoreOrderRequest.php#StoreOrderRequest.authorize | call | 32
+app/Http/Controllers/OrderController.php#OrderController.store -> app/Http/Requests/StoreOrderRequest.php#StoreOrderRequest.rules | call | 32
+app/Http/Controllers/OrderController.php#OrderController.store -> app/Services/OrderService.php#OrderService.placeOrder | call | 34
+app/Http/Controllers/ReportController.php#ReportController.__invoke -> app/Jobs/BuildReport.php#BuildReport.__construct | call | 11
+app/Http/Controllers/ReportController.php#ReportController.__invoke -> app/Jobs/BuildReport.php#BuildReport.handle | event | 11
+app/Jobs/BuildReport.php#BuildReport.handle -> app/Services/OrderService.php#OrderService.findRecentOrders | call | 19
+app/Listeners/SendOrderMail.php#SendOrderMail.buildText -> app/Models/Order.php#Order.calculateTotal | call | 17
+app/Listeners/SendOrderMail.php#SendOrderMail.handle -> app/Listeners/SendOrderMail.php#SendOrderMail.buildText | call | 12
+app/Models/Order.php#Order.addItem -> app/Models/Order.php#Order.items | call | 22
+app/Models/Order.php#Order.calculateTotal -> app/Models/Order.php#Order.items | call | 17
+app/Models/Order.php#Order.calculateTotal -> app/Models/OrderItem.php#OrderItem.calculateSubtotal | call | 17
+app/Repositories/OrderRepository.php#OrderRepository.delete -> app/Repositories/EloquentOrderRepository.php#EloquentOrderRepository.delete | impl | 13
+app/Repositories/OrderRepository.php#OrderRepository.findRecent -> app/Repositories/EloquentOrderRepository.php#EloquentOrderRepository.findRecent | impl | 9
+app/Repositories/OrderRepository.php#OrderRepository.save -> app/Repositories/EloquentOrderRepository.php#EloquentOrderRepository.save | impl | 11
+app/Services/OrderService.php#OrderService.findRecentOrders -> app/Repositories/OrderRepository.php#OrderRepository.findRecent | call | 20
+app/Services/OrderService.php#OrderService.placeOrder -> app/Events/OrderPlaced.php#OrderPlaced.__construct | call | 30
+app/Services/OrderService.php#OrderService.placeOrder -> app/Listeners/SendOrderMail.php#SendOrderMail.handle | event | 30
+app/Services/OrderService.php#OrderService.placeOrder -> app/Models/Order.php#Order.addItem | call | 27
+app/Services/OrderService.php#OrderService.placeOrder -> app/Repositories/OrderRepository.php#OrderRepository.save | call | 29
+resources/views/components/order-card.blade.php#components.order-card -> app/Http/Controllers/OrderController.php#OrderController.show | navigate | 2
+resources/views/orders/index.blade.php#orders.index -> app/Http/Controllers/OrderController.php#OrderController.store | navigate | 7
+resources/views/orders/index.blade.php#orders.index -> resources/views/components/order-card.blade.php#components.order-card | show | 5
+resources/views/orders/index.blade.php#orders.index -> resources/views/layouts/app.blade.php#layouts.app | show | 1
+resources/views/orders/show.blade.php#orders.show -> app/Models/Order.php#Order.calculateTotal | call | 4
+resources/views/orders/show.blade.php#orders.show -> resources/views/layouts/app.blade.php#layouts.app | show | 1
+resources/views/welcome.blade.php#welcome -> app/Http/Controllers/OrderController.php#OrderController.index | navigate | 2
+routes/api.php#DELETE /api/orders/{id} -> app/Http/Controllers/OrderApiController.php#OrderApiController.destroy | call | 6
+routes/api.php#GET /api/orders -> app/Http/Controllers/OrderApiController.php#OrderApiController.index | call | 6
+routes/web.php#GET / -> resources/views/welcome.blade.php#welcome | show | 8
+routes/web.php#GET /orders -> app/Http/Controllers/OrderController.php#OrderController.index | call | 12
+routes/web.php#GET /orders/{order} -> app/Http/Controllers/OrderController.php#OrderController.show | call | 13
+routes/web.php#GET /report -> app/Http/Controllers/ReportController.php#ReportController.__invoke | call | 17
+routes/web.php#POST /orders -> app/Http/Controllers/OrderController.php#OrderController.store | call | 14

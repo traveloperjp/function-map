@@ -1,0 +1,6 @@
+# 関数 | 始まる行、呼ぶ関数 -> 呼ばれる関数 | 種類 | 呼び出しの行
+order.clj#apply-tax | 3
+order.clj#describe | 10
+order.clj#total | 5
+order.clj#describe -> order.clj#total | call | 11
+order.clj#total -> order.clj#apply-tax | call | 8

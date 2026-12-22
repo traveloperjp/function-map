@@ -1,0 +1,74 @@
+[app/controllers/application_controller.rb] 要約
+ApplicationController.require_user | 説明
+  > .current_user
+.current_user | 説明
+[app/controllers/orders_controller.rb] 要約
+OrdersController.index | 説明
+  > Order.recent | call | @orders = Order.recent(limit: 20)
+  > ApplicationController.require_user | call | before_action :require_user
+  > orders/index | show | def index
+.show | 説明
+  > ApplicationController.require_user | call | before_action :require_user
+  > .load_order | call | before_action :load_order, only: %i[show destroy]
+.create | 説明
+  > PlaceOrder.initialize
+  > PlaceOrder.call
+  > .order_params
+  > .describe
+  > ApplicationController.require_user | call | before_action :require_user
+  > .show | navigate | redirect_to order_path(order)
+  > orders/index | show
+.destroy | 説明
+  > Order.cancel!
+  > ApplicationController.require_user | call | before_action :require_user
+  > .load_order | call | before_action :load_order, only: %i[show destroy]
+  > .index | navigate | redirect_to orders_path
+.load_order | 説明
+.order_params | 説明
+.describe | 説明
+  > .format_error
+.format_error | 説明
+[app/helpers/orders_helper.rb] 要約
+OrdersHelper.format_price | 説明
+[app/mailers/order_mailer.rb] 要約
+OrderMailer.placed | 説明
+  > .subject_for
+.subject_for | 説明
+[app/models/line_item.rb] 要約
+LineItem.subtotal | 説明
+[app/models/order.rb] 要約
+Order.recent | 説明 | | scope :recent, ->(limit: 10) { order(created_at: :desc).limit(limit) }
+.import | 説明
+  > .recalculate
+.total | 説明
+  > LineItem.subtotal
+  > .shipping
+.cancel! | 説明
+  > .shipped?
+.shipped? | 説明
+.recalculate | 説明
+  > .total
+.shipping | 説明
+.notify_shop | 説明
+  > OrderMailer.placed
+[app/services/place_order.rb] 要約
+PlaceOrder.initialize | 説明
+.call | 説明
+  > Order.recalculate
+  > Order.notify_shop | event | order = @user.orders.create!(attributes)
+[app/views/orders/_row.html.erb] 要約
+orders/_row | 説明 | view
+  > OrdersHelper.format_price
+  > Order.total
+[app/views/orders/index.html.erb] 要約
+orders/index | 説明 | view
+  > orders/_row | show | <%= render "orders/row", order: order %>
+[config/routes.rb] 要約
+GET /orders | 説明 | route | resources :orders, only: %i[index show create destroy]
+  > OrdersController.index
+GET /orders/:id | 説明 | route | resources :orders, only: %i[index show create destroy]
+  > OrdersController.show
+POST /orders | 説明 | route | resources :orders, only: %i[index show create destroy]
+  > OrdersController.create
+DELETE /orders/:id | 説明 | route | resources :orders, only: %i[index show create destroy]
+  > OrdersController.destroy

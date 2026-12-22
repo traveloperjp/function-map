@@ -1,0 +1,42 @@
+# 関数 | 始まる行、呼ぶ関数 -> 呼ばれる関数 | 種類 | 呼び出しの行
+src/client.js#deleteOrder | 6
+src/client.js#loadOrders | 1
+src/hono.ts#GET /hello/:name | 5
+src/hono.ts#POST /hello | 6
+src/hono.ts#createGreeting | 12
+src/hono.ts#greet | 8
+src/middleware.js#handleError | 6
+src/middleware.js#logRequest | 1
+src/routes/orders.js#DELETE /api/orders/:id | 11
+src/routes/orders.js#GET /api/orders | 6
+src/routes/orders.js#GET /api/orders/:id | 11
+src/routes/orders.js#POST /api/orders | 7
+src/routes/orders.js#listOrders | 17
+src/routes/orders.js#removeOrder | 25
+src/routes/orders.js#requireUser | 13
+src/routes/orders.js#showOrder | 21
+src/server.js#GET /health | 9
+src/server.js#describeHealth | 11
+src/server.js#トップレベル | 1
+src/store.js#add | 5
+src/store.js#createId | 12
+src/store.js#find | 4
+src/store.js#findAll | 3
+src/store.js#remove | 9
+src/client.js#deleteOrder -> src/routes/orders.js#DELETE /api/orders/:id | request | 7
+src/client.js#loadOrders -> src/routes/orders.js#GET /api/orders | request | 2
+src/hono.ts#GET /hello/:name -> src/hono.ts#greet | call | 5
+src/hono.ts#POST /hello -> src/hono.ts#createGreeting | call | 6
+src/hono.ts#createGreeting -> src/hono.ts#greet | call | 13
+src/routes/orders.js#DELETE /api/orders/:id -> src/routes/orders.js#removeOrder | call | 11
+src/routes/orders.js#GET /api/orders -> src/routes/orders.js#listOrders | call | 6
+src/routes/orders.js#GET /api/orders/:id -> src/routes/orders.js#showOrder | call | 11
+src/routes/orders.js#POST /api/orders -> src/routes/orders.js#requireUser | call | 7
+src/routes/orders.js#POST /api/orders -> src/store.js#add | call | 8
+src/routes/orders.js#listOrders -> src/store.js#findAll | call | 18
+src/routes/orders.js#removeOrder -> src/store.js#remove | call | 26
+src/routes/orders.js#showOrder -> src/store.js#find | call | 22
+src/server.js#GET /health -> src/server.js#describeHealth | call | 9
+src/server.js#トップレベル -> src/middleware.js#handleError | call | 3
+src/server.js#トップレベル -> src/middleware.js#logRequest | call | 3
+src/store.js#add -> src/store.js#createId | call | 6

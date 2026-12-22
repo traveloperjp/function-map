@@ -1,0 +1,14 @@
+# 関数 | 始まる行、呼ぶ関数 -> 呼ばれる関数 | 種類 | 呼び出しの行
+order.cpp#Order.Order | 10
+order.cpp#Order.total | 16
+order.cpp#apply_tax | 5
+order.cpp#main | 30
+order.cpp#report_error | 24
+order.h#Order.discounted | 13
+order.h#clamp_price | 20
+order.cpp#Order.Order -> order.cpp#report_error | call | 12
+order.cpp#Order.total -> order.cpp#apply_tax | call | 19
+order.cpp#Order.total -> order.h#clamp_price | call | 19
+order.cpp#main -> order.cpp#Order.Order | call | 31
+order.cpp#main -> order.h#Order.discounted | call | 32
+order.h#Order.discounted -> order.cpp#Order.total | call | 13

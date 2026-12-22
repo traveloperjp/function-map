@@ -1,0 +1,45 @@
+[shop/__init__.py] 要約
+[shop/mailer.py] 要約
+send_receipt | 説明
+  > build_text
+build_text | 説明
+[shop/main.py] 要約
+トップレベル | 説明
+  > get_service
+  > OrderService.find_recent
+get_service | 説明
+  > OrderService.__init__
+  > JsonStore.__init__
+list_orders | 説明
+  > get_service
+  > Order.total
+  > OrderService.find_recent
+create_order | 説明
+  > get_service
+  > OrderService.place
+  > Order.parse
+  > send_receipt
+  > Order.total
+[shop/orders.py] 要約
+Order.total | 説明 | property
+.parse | 説明
+  > _to_price
+_to_price | 説明
+OrderService.__init__ | 説明
+.find_recent | 説明
+  > Store.load
+  > Order.total
+.place | 説明
+  > Store.save
+  > .find_recent
+[shop/store.py] 要約
+Store.load | 説明
+  > JsonStore.load | impl
+.save | 説明
+  > JsonStore.save | impl
+JsonStore.__init__ | 説明
+.load | 説明
+  > Order.parse
+  > ._read_rows
+.save | 説明
+._read_rows | 説明

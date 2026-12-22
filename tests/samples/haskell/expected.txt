@@ -1,0 +1,8 @@
+# 関数 | 始まる行、呼ぶ関数 -> 呼ばれる関数 | 種類 | 呼び出しの行
+Order.hs#applyTax | 11
+Order.hs#describe | 16
+Order.hs#formatPrice | 21
+Order.hs#total | 8
+Order.hs#describe -> Order.hs#formatPrice | call | 17
+Order.hs#describe -> Order.hs#total | call | 19
+Order.hs#total -> Order.hs#applyTax | call | 9

@@ -1,0 +1,28 @@
+[OrdersController.cs] 要約
+OrdersController.OrdersController | 説明
+GET /api/orders/{id} | 説明 | route | [HttpGet("{id}")]
+  > OrdersController.Show | call | public async Task<ActionResult<Order>> Show(int id)
+OrdersController.Show | 説明
+  > IOrderService.FindOrderAsync
+  > .ToView
+POST /api/orders | 説明 | route | [HttpPost]
+  > OrdersController.Create | call | public Task<Order> Create([FromBody] OrderInput input) => _service.Pla
+OrdersController.Create | 説明
+  > IOrderService.PlaceOrderAsync
+.ToView | 説明
+  > Order.CalculateTotal
+IOrderService.FindOrderAsync | 説明
+  > OrderService.FindOrderAsync | impl
+.PlaceOrderAsync | 説明
+  > OrderService.PlaceOrderAsync | impl
+OrderService.FindOrderAsync | 説明
+.PlaceOrderAsync | 説明
+  > .Validate
+  > Order.Order
+  > .NotifyShopAsync
+.Validate | 説明
+.NotifyShopAsync | 説明
+Order.Order | 説明
+.CalculateTotal | 説明
+  > .Shipping
+.Shipping | 説明

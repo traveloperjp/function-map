@@ -1,0 +1,7 @@
+[order.lua] 要約
+Order.new | 説明
+  > .reset_items
+.reset_items | 説明 | | function Order:reset_items()
+apply_tax | 説明
+Order.total | 説明
+  > apply_tax

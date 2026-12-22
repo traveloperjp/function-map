@@ -1,0 +1,25 @@
+[src/components/OrderCard.vue] 要約
+OrderCard | 説明 | view
+  > OrderCard.formatName
+  > OrderCard.handleClick | press
+OrderCard.formatName | 説明
+.handleClick | 説明
+[src/composables/useOrders.js] 要約
+useOrders | 説明
+  > useOrders.loadOrders
+  > useOrders.removeOrder
+useOrders.loadOrders | 説明
+.removeOrder | 説明
+  > .loadOrders
+[src/pages/OrderPage.vue] 要約
+OrderPage | 説明 | view
+  > useOrders
+  > OrderPage.buildTitle
+  > useOrders.loadOrders
+  > OrderCard | show
+  > OrderPage.refresh | press
+  > OrderPage.handleRemove | event
+OrderPage.buildTitle | 説明
+.handleRemove | 説明
+  > useOrders.removeOrder
+.refresh | 説明

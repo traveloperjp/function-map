@@ -1,0 +1,6 @@
+[queue.c] 要約
+queue_create | 説明
+  > grow_queue
+grow_queue | 説明
+queue_push | 説明
+  > grow_queue

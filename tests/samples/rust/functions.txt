@@ -1,0 +1,17 @@
+[order.rs] 要約
+Priced.price | 説明
+  > Order.price | impl
+.label | 説明
+  > .price
+Order.new | 説明
+.add_item | 説明
+.place | 説明
+  > .price
+  > validate_total
+  > Store.save_order
+.price | 説明
+Item.fmt | 説明 | | fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+validate_total | 説明
+Store.save_order | 説明
+  > log_saved
+log_saved | 説明

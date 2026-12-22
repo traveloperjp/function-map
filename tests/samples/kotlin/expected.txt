@@ -1,0 +1,62 @@
+# 関数 | 始まる行、呼ぶ関数 -> 呼ばれる関数 | 種類 | 呼び出しの行
+app/src/main/java/com/example/shop/AppContainer.kt#AppContainer.buildClock | 11
+app/src/main/java/com/example/shop/AppContainer.kt#AppContainer.buildViewModelFactory | 9
+app/src/main/java/com/example/shop/AppContainer.kt#AppContainer.init | 6
+app/src/main/java/com/example/shop/MainActivity.kt#HelpActivity.onCreate | 33
+app/src/main/java/com/example/shop/MainActivity.kt#MainActivity.init | 17
+app/src/main/java/com/example/shop/MainActivity.kt#MainActivity.onCreate | 20
+app/src/main/java/com/example/shop/MainActivity.kt#MainActivity.openHelp | 27
+app/src/main/java/com/example/shop/MainActivity.kt#ShopApp | 39
+app/src/main/java/com/example/shop/data/Order.kt#Int.toPriceText | 26
+app/src/main/java/com/example/shop/data/Order.kt#Order.isRecent | 10
+app/src/main/java/com/example/shop/data/Order.kt#Order.parse | 15
+app/src/main/java/com/example/shop/data/Order.kt#Order.totalPrice | 7
+app/src/main/java/com/example/shop/data/Order.kt#OrderItem.subtotal | 23
+app/src/main/java/com/example/shop/data/OrderRepository.kt#Clock.now | 6
+app/src/main/java/com/example/shop/data/OrderRepository.kt#OrderApi.deleteOrder | 43
+app/src/main/java/com/example/shop/data/OrderRepository.kt#OrderApi.requestOrders | 41
+app/src/main/java/com/example/shop/data/OrderRepository.kt#OrderRepository.cancelOrder | 15
+app/src/main/java/com/example/shop/data/OrderRepository.kt#OrderRepository.fetchOrders | 14
+app/src/main/java/com/example/shop/data/OrderRepository.kt#RemoteOrderRepository.cancelOrder | 30
+app/src/main/java/com/example/shop/data/OrderRepository.kt#RemoteOrderRepository.fetchOrders | 24
+app/src/main/java/com/example/shop/data/OrderRepository.kt#RemoteOrderRepository.remember | 35
+app/src/main/java/com/example/shop/data/OrderRepository.kt#SystemClock.now | 10
+app/src/main/java/com/example/shop/ui/OrderScreens.kt#OrderDetailScreen | 34
+app/src/main/java/com/example/shop/ui/OrderScreens.kt#OrderListScreen | 16
+app/src/main/java/com/example/shop/ui/OrderScreens.kt#OrderRow | 29
+app/src/main/java/com/example/shop/ui/OrderScreens.kt#ShopTheme | 41
+app/src/main/java/com/example/shop/ui/OrderViewModel.kt#OrderViewModel.cancelOrder | 28
+app/src/main/java/com/example/shop/ui/OrderViewModel.kt#OrderViewModel.findOrder | 33
+app/src/main/java/com/example/shop/ui/OrderViewModel.kt#OrderViewModel.init | 17
+app/src/main/java/com/example/shop/ui/OrderViewModel.kt#OrderViewModel.loadOrders | 21
+app/src/main/java/com/example/shop/AppContainer.kt#AppContainer.buildViewModelFactory -> app/src/main/java/com/example/shop/ui/OrderViewModel.kt#OrderViewModel.init | call | 9
+app/src/main/java/com/example/shop/AppContainer.kt#AppContainer.init -> app/src/main/java/com/example/shop/AppContainer.kt#AppContainer.buildClock | call | 7
+app/src/main/java/com/example/shop/MainActivity.kt#MainActivity.init -> app/src/main/java/com/example/shop/AppContainer.kt#AppContainer.buildViewModelFactory | call | 18
+app/src/main/java/com/example/shop/MainActivity.kt#MainActivity.onCreate -> app/src/main/java/com/example/shop/MainActivity.kt#MainActivity.openHelp | call | 23
+app/src/main/java/com/example/shop/MainActivity.kt#MainActivity.onCreate -> app/src/main/java/com/example/shop/MainActivity.kt#ShopApp | show | 23
+app/src/main/java/com/example/shop/MainActivity.kt#MainActivity.onCreate -> app/src/main/java/com/example/shop/ui/OrderScreens.kt#ShopTheme | show | 23
+app/src/main/java/com/example/shop/MainActivity.kt#MainActivity.openHelp -> app/src/main/java/com/example/shop/MainActivity.kt#HelpActivity.onCreate | navigate | 28
+app/src/main/java/com/example/shop/MainActivity.kt#ShopApp -> app/src/main/java/com/example/shop/ui/OrderScreens.kt#OrderDetailScreen | show | 50
+app/src/main/java/com/example/shop/MainActivity.kt#ShopApp -> app/src/main/java/com/example/shop/ui/OrderScreens.kt#OrderListScreen | show | 43
+app/src/main/java/com/example/shop/data/Order.kt#Order.totalPrice -> app/src/main/java/com/example/shop/data/Order.kt#OrderItem.subtotal | call | 8
+app/src/main/java/com/example/shop/data/OrderRepository.kt#Clock.now -> app/src/main/java/com/example/shop/data/OrderRepository.kt#SystemClock.now | impl | 6
+app/src/main/java/com/example/shop/data/OrderRepository.kt#OrderRepository.cancelOrder -> app/src/main/java/com/example/shop/data/OrderRepository.kt#RemoteOrderRepository.cancelOrder | impl | 15
+app/src/main/java/com/example/shop/data/OrderRepository.kt#OrderRepository.fetchOrders -> app/src/main/java/com/example/shop/data/OrderRepository.kt#RemoteOrderRepository.fetchOrders | impl | 14
+app/src/main/java/com/example/shop/data/OrderRepository.kt#RemoteOrderRepository.cancelOrder -> app/src/main/java/com/example/shop/data/OrderRepository.kt#OrderApi.deleteOrder | call | 31
+app/src/main/java/com/example/shop/data/OrderRepository.kt#RemoteOrderRepository.fetchOrders -> app/src/main/java/com/example/shop/data/Order.kt#Order.isRecent | call | 26
+app/src/main/java/com/example/shop/data/OrderRepository.kt#RemoteOrderRepository.fetchOrders -> app/src/main/java/com/example/shop/data/Order.kt#Order.parse | call | 25
+app/src/main/java/com/example/shop/data/OrderRepository.kt#RemoteOrderRepository.fetchOrders -> app/src/main/java/com/example/shop/data/OrderRepository.kt#Clock.now | call | 26
+app/src/main/java/com/example/shop/data/OrderRepository.kt#RemoteOrderRepository.fetchOrders -> app/src/main/java/com/example/shop/data/OrderRepository.kt#OrderApi.requestOrders | call | 25
+app/src/main/java/com/example/shop/data/OrderRepository.kt#RemoteOrderRepository.fetchOrders -> app/src/main/java/com/example/shop/data/OrderRepository.kt#RemoteOrderRepository.remember | call | 26
+app/src/main/java/com/example/shop/ui/OrderScreens.kt#OrderDetailScreen -> app/src/main/java/com/example/shop/data/Order.kt#Int.toPriceText | call | 36
+app/src/main/java/com/example/shop/ui/OrderScreens.kt#OrderDetailScreen -> app/src/main/java/com/example/shop/data/Order.kt#Order.totalPrice | call | 36
+app/src/main/java/com/example/shop/ui/OrderScreens.kt#OrderDetailScreen -> app/src/main/java/com/example/shop/ui/OrderViewModel.kt#OrderViewModel.cancelOrder | press | 37
+app/src/main/java/com/example/shop/ui/OrderScreens.kt#OrderDetailScreen -> app/src/main/java/com/example/shop/ui/OrderViewModel.kt#OrderViewModel.findOrder | call | 35
+app/src/main/java/com/example/shop/ui/OrderScreens.kt#OrderListScreen -> app/src/main/java/com/example/shop/ui/OrderScreens.kt#OrderRow | show | 20
+app/src/main/java/com/example/shop/ui/OrderScreens.kt#OrderListScreen -> app/src/main/java/com/example/shop/ui/OrderViewModel.kt#OrderViewModel.loadOrders | press | 24
+app/src/main/java/com/example/shop/ui/OrderScreens.kt#OrderRow -> app/src/main/java/com/example/shop/data/Order.kt#Int.toPriceText | call | 30
+app/src/main/java/com/example/shop/ui/OrderScreens.kt#OrderRow -> app/src/main/java/com/example/shop/data/Order.kt#Order.totalPrice | call | 30
+app/src/main/java/com/example/shop/ui/OrderViewModel.kt#OrderViewModel.cancelOrder -> app/src/main/java/com/example/shop/data/OrderRepository.kt#OrderRepository.cancelOrder | call | 29
+app/src/main/java/com/example/shop/ui/OrderViewModel.kt#OrderViewModel.cancelOrder -> app/src/main/java/com/example/shop/ui/OrderViewModel.kt#OrderViewModel.loadOrders | call | 30
+app/src/main/java/com/example/shop/ui/OrderViewModel.kt#OrderViewModel.init -> app/src/main/java/com/example/shop/ui/OrderViewModel.kt#OrderViewModel.loadOrders | call | 18
+app/src/main/java/com/example/shop/ui/OrderViewModel.kt#OrderViewModel.loadOrders -> app/src/main/java/com/example/shop/data/OrderRepository.kt#OrderRepository.fetchOrders | call | 24

@@ -1,0 +1,8 @@
+[Order.hs] 要約
+total | 説明
+  > applyTax
+applyTax | 説明
+describe | 説明
+  > formatPrice
+  > total
+formatPrice | 説明

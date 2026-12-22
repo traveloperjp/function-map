@@ -1,0 +1,65 @@
+# 関数 | 始まる行、呼ぶ関数 -> 呼ばれる関数 | 種類 | 呼び出しの行
+app/controllers/application_controller.rb#ApplicationController.current_user | 8
+app/controllers/application_controller.rb#ApplicationController.require_user | 4
+app/controllers/orders_controller.rb#OrdersController.create | 12
+app/controllers/orders_controller.rb#OrdersController.describe | 34
+app/controllers/orders_controller.rb#OrdersController.destroy | 19
+app/controllers/orders_controller.rb#OrdersController.format_error | 38
+app/controllers/orders_controller.rb#OrdersController.index | 6
+app/controllers/orders_controller.rb#OrdersController.load_order | 26
+app/controllers/orders_controller.rb#OrdersController.order_params | 30
+app/controllers/orders_controller.rb#OrdersController.show | 10
+app/helpers/orders_helper.rb#OrdersHelper.format_price | 2
+app/mailers/order_mailer.rb#OrderMailer.placed | 2
+app/mailers/order_mailer.rb#OrderMailer.subject_for | 7
+app/models/line_item.rb#LineItem.subtotal | 4
+app/models/order.rb#Order.cancel! | 15
+app/models/order.rb#Order.import | 7
+app/models/order.rb#Order.notify_shop | 35
+app/models/order.rb#Order.recalculate | 25
+app/models/order.rb#Order.recent | 5
+app/models/order.rb#Order.shipped? | 21
+app/models/order.rb#Order.shipping | 31
+app/models/order.rb#Order.total | 11
+app/services/place_order.rb#PlaceOrder.call | 6
+app/services/place_order.rb#PlaceOrder.initialize | 2
+app/views/orders/_row.html.erb#orders/_row | 1
+app/views/orders/index.html.erb#orders/index | 1
+config/routes.rb#DELETE /orders/:id | 2
+config/routes.rb#GET /orders | 2
+config/routes.rb#GET /orders/:id | 2
+config/routes.rb#POST /orders | 2
+app/controllers/application_controller.rb#ApplicationController.require_user -> app/controllers/application_controller.rb#ApplicationController.current_user | call | 5
+app/controllers/orders_controller.rb#OrdersController.create -> app/controllers/application_controller.rb#ApplicationController.require_user | call | 2
+app/controllers/orders_controller.rb#OrdersController.create -> app/controllers/orders_controller.rb#OrdersController.describe | call | 16
+app/controllers/orders_controller.rb#OrdersController.create -> app/controllers/orders_controller.rb#OrdersController.order_params | call | 13
+app/controllers/orders_controller.rb#OrdersController.create -> app/controllers/orders_controller.rb#OrdersController.show | navigate | 14
+app/controllers/orders_controller.rb#OrdersController.create -> app/services/place_order.rb#PlaceOrder.call | call | 13
+app/controllers/orders_controller.rb#OrdersController.create -> app/services/place_order.rb#PlaceOrder.initialize | call | 13
+app/controllers/orders_controller.rb#OrdersController.create -> app/views/orders/index.html.erb#orders/index | show | 16
+app/controllers/orders_controller.rb#OrdersController.describe -> app/controllers/orders_controller.rb#OrdersController.format_error | call | 35
+app/controllers/orders_controller.rb#OrdersController.destroy -> app/controllers/application_controller.rb#ApplicationController.require_user | call | 2
+app/controllers/orders_controller.rb#OrdersController.destroy -> app/controllers/orders_controller.rb#OrdersController.index | navigate | 21
+app/controllers/orders_controller.rb#OrdersController.destroy -> app/controllers/orders_controller.rb#OrdersController.load_order | call | 3
+app/controllers/orders_controller.rb#OrdersController.destroy -> app/models/order.rb#Order.cancel! | call | 20
+app/controllers/orders_controller.rb#OrdersController.index -> app/controllers/application_controller.rb#ApplicationController.require_user | call | 2
+app/controllers/orders_controller.rb#OrdersController.index -> app/models/order.rb#Order.recent | call | 7
+app/controllers/orders_controller.rb#OrdersController.index -> app/views/orders/index.html.erb#orders/index | show | 6
+app/controllers/orders_controller.rb#OrdersController.show -> app/controllers/application_controller.rb#ApplicationController.require_user | call | 2
+app/controllers/orders_controller.rb#OrdersController.show -> app/controllers/orders_controller.rb#OrdersController.load_order | call | 3
+app/mailers/order_mailer.rb#OrderMailer.placed -> app/mailers/order_mailer.rb#OrderMailer.subject_for | call | 4
+app/models/order.rb#Order.cancel! -> app/models/order.rb#Order.shipped? | call | 16
+app/models/order.rb#Order.import -> app/models/order.rb#Order.recalculate | call | 8
+app/models/order.rb#Order.notify_shop -> app/mailers/order_mailer.rb#OrderMailer.placed | call | 36
+app/models/order.rb#Order.recalculate -> app/models/order.rb#Order.total | call | 26
+app/models/order.rb#Order.total -> app/models/line_item.rb#LineItem.subtotal | call | 12
+app/models/order.rb#Order.total -> app/models/order.rb#Order.shipping | call | 12
+app/services/place_order.rb#PlaceOrder.call -> app/models/order.rb#Order.notify_shop | event | 8
+app/services/place_order.rb#PlaceOrder.call -> app/models/order.rb#Order.recalculate | call | 9
+app/views/orders/_row.html.erb#orders/_row -> app/helpers/orders_helper.rb#OrdersHelper.format_price | call | 1
+app/views/orders/_row.html.erb#orders/_row -> app/models/order.rb#Order.total | call | 1
+app/views/orders/index.html.erb#orders/index -> app/views/orders/_row.html.erb#orders/_row | show | 3
+config/routes.rb#DELETE /orders/:id -> app/controllers/orders_controller.rb#OrdersController.destroy | call | 2
+config/routes.rb#GET /orders -> app/controllers/orders_controller.rb#OrdersController.index | call | 2
+config/routes.rb#GET /orders/:id -> app/controllers/orders_controller.rb#OrdersController.show | call | 2
+config/routes.rb#POST /orders -> app/controllers/orders_controller.rb#OrdersController.create | call | 2

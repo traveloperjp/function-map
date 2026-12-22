@@ -1,0 +1,17 @@
+# 関数 | 始まる行、呼ぶ関数 -> 呼ばれる関数 | 種類 | 呼び出しの行
+order.rs#Item.fmt | 44
+order.rs#Order.add_item | 24
+order.rs#Order.new | 20
+order.rs#Order.place | 29
+order.rs#Order.price | 38
+order.rs#Priced.label | 5
+order.rs#Priced.price | 4
+order.rs#Store.save_order | 57
+order.rs#log_saved | 63
+order.rs#validate_total | 49
+order.rs#Order.place -> order.rs#Order.price | call | 30
+order.rs#Order.place -> order.rs#Store.save_order | call | 32
+order.rs#Order.place -> order.rs#validate_total | call | 31
+order.rs#Priced.label -> order.rs#Priced.price | call | 6
+order.rs#Priced.price -> order.rs#Order.price | impl | 4
+order.rs#Store.save_order -> order.rs#log_saved | call | 59

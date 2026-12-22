@@ -1,0 +1,31 @@
+# 関数 | 始まる行、呼ぶ関数 -> 呼ばれる関数 | 種類 | 呼び出しの行
+src/main/java/com/example/shop/OrderApi.java#OrderApi.OrderApi | 11
+src/main/java/com/example/shop/OrderApi.java#OrderApi.add | 26
+src/main/java/com/example/shop/OrderApi.java#OrderApi.list | 16
+src/main/java/com/example/shop/OrderApi.java#OrderApi.show | 21
+src/main/java/com/example/shop/OrderService.java#OrderService.OrderService | 10
+src/main/java/com/example/shop/OrderService.java#OrderService.add | 16
+src/main/java/com/example/shop/OrderService.java#OrderService.createError | 18
+src/main/java/com/example/shop/OrderService.java#OrderService.find | 14
+src/main/java/com/example/shop/OrderService.java#OrderService.findAll | 12
+src/main/java/com/example/shop/Routes.kt#Application.configureRoutes | 7
+src/main/java/com/example/shop/Routes.kt#GET /health | 9
+src/main/java/com/example/shop/Routes.kt#GET /items | 11
+src/main/java/com/example/shop/Routes.kt#GET /items/{id} | 12
+src/main/java/com/example/shop/Routes.kt#describeHealth | 17
+src/main/java/com/example/shop/Routes.kt#findItem | 19
+src/main/java/com/example/shop/Routes.kt#loadItems | 18
+web/api.ts#addOrder | 3
+web/api.ts#loadOrder | 2
+web/api.ts#loadOrders | 1
+src/main/java/com/example/shop/OrderApi.java#OrderApi.add -> src/main/java/com/example/shop/OrderService.java#OrderService.add | call | 27
+src/main/java/com/example/shop/OrderApi.java#OrderApi.list -> src/main/java/com/example/shop/OrderService.java#OrderService.findAll | call | 17
+src/main/java/com/example/shop/OrderApi.java#OrderApi.show -> src/main/java/com/example/shop/OrderService.java#OrderService.find | call | 22
+src/main/java/com/example/shop/OrderService.java#OrderService.find -> src/main/java/com/example/shop/OrderService.java#OrderService.createError | call | 14
+src/main/java/com/example/shop/Routes.kt#GET /health -> src/main/java/com/example/shop/Routes.kt#describeHealth | call | 9
+src/main/java/com/example/shop/Routes.kt#GET /items -> src/main/java/com/example/shop/Routes.kt#loadItems | call | 11
+src/main/java/com/example/shop/Routes.kt#GET /items/{id} -> src/main/java/com/example/shop/Routes.kt#findItem | call | 12
+src/main/java/com/example/shop/Routes.kt#findItem -> src/main/java/com/example/shop/Routes.kt#loadItems | call | 19
+web/api.ts#addOrder -> src/main/java/com/example/shop/OrderApi.java#OrderApi.add | request | 3
+web/api.ts#loadOrder -> src/main/java/com/example/shop/OrderApi.java#OrderApi.show | request | 2
+web/api.ts#loadOrders -> src/main/java/com/example/shop/OrderApi.java#OrderApi.list | request | 1

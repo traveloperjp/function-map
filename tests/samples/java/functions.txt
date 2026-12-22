@@ -1,0 +1,43 @@
+[src/main/java/com/example/shop/OrderController.java] 要約
+OrderController.OrderController | 説明
+.getOrder | 説明
+  > OrderResponse.from
+  > OrderService.findOrder
+.createOrder | 説明
+  > OrderService.placeOrder
+  > .log
+  > Order.describe
+  > OrderService.findOrders
+  > OrderResponse.from
+.log | 説明
+OrderResponse.from | 説明
+  > Entity.getId
+  > Order.describe
+[src/main/java/com/example/shop/order/Order.java] 要約
+Order.Order | 説明
+  > Entity.Entity | call | super(id);
+.describe | 説明
+  > Entity.getId
+Entity.Entity | 説明
+.getId | 説明
+[src/main/java/com/example/shop/order/OrderRepository.java] 要約
+OrderRepository.save | 説明
+.findById | 説明
+.findAll | 説明
+[src/main/java/com/example/shop/order/OrderService.java] 要約
+OrderService.OrderService | 説明
+constructor.onPlaced | 説明
+  > OrderService.countOrder
+OrderService.placeOrder | 説明
+  > Order.Order
+  > OrderRepository.save
+  > OrderListener.onPlaced
+.findOrder | 説明
+  > OrderRepository.findById
+  > OrderNotFoundException.OrderNotFoundException
+.findOrders | 説明
+  > OrderRepository.findAll
+.countOrder | 説明
+OrderListener.onPlaced | 説明
+  > constructor.onPlaced | impl
+OrderNotFoundException.OrderNotFoundException | 説明

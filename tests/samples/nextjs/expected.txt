@@ -1,0 +1,88 @@
+# 関数 | 始まる行、呼ぶ関数 -> 呼ばれる関数 | 種類 | 呼び出しの行
+src/app/actions.ts#cancelOrder | 5
+src/app/api/orders/[id]/route.ts#DELETE | 3
+src/app/api/orders/route.ts#GET | 5
+src/app/api/orders/route.ts#POST | 9
+src/app/layout.tsx#RootLayout | 4
+src/app/orders/[id]/page.tsx#OrderPage | 13
+src/app/orders/[id]/page.tsx#generateMetadata | 8
+src/app/orders/page.tsx#OrdersPage | 4
+src/components/cancel-button.tsx#CancelButton | 4
+src/components/header.tsx#Header | 5
+src/components/order-list.tsx#OrderList | 10
+src/components/order-list.tsx#OrderList.handleSelect | 14
+src/components/order-list.tsx#OrderList.handleSubmit | 18
+src/components/order-list.tsx#OrderRow | 33
+src/hooks/use-orders.ts#useOrders | 4
+src/hooks/use-orders.ts#useOrders.createOrder | 12
+src/hooks/use-orders.ts#useOrders.deleteOrder | 17
+src/hooks/use-orders.ts#useOrders.reload | 7
+src/lib/auth.ts#isSignedIn | 10
+src/lib/auth.ts#withAuth | 3
+src/lib/format.ts#addCommas | 4
+src/lib/format.ts#formatPrice | 2
+src/lib/memory-store.ts#MemoryStore.read | 6
+src/lib/memory-store.ts#MemoryStore.write | 10
+src/lib/order-repository.ts#OrderRepository.OrderRepository | 9
+src/lib/order-repository.ts#OrderRepository.add | 15
+src/lib/order-repository.ts#OrderRepository.findAll | 11
+src/lib/order-repository.ts#OrderRepository.remove | 20
+src/lib/order-repository.ts#OrderRepository.save | 25
+src/lib/order-repository.ts#Store.read | 4
+src/lib/order-repository.ts#Store.write | 5
+src/lib/orders.ts#fetchOrders | 9
+src/lib/orders.ts#findOrder | 13
+src/lib/orders.ts#saveOrder | 18
+src/lib/orders.ts#トップレベル | 1
+src/stores/cart.ts#normalizeId | 11
+src/stores/cart.ts#useCart | 5
+src/stores/cart.ts#useCart.addItem | 7
+src/stores/cart.ts#useCart.countItems | 8
+src/app/actions.ts#cancelOrder -> src/app/orders/page.tsx#OrdersPage | navigate | 7
+src/app/actions.ts#cancelOrder -> src/lib/order-repository.ts#OrderRepository.remove | call | 6
+src/app/api/orders/[id]/route.ts#DELETE -> src/lib/order-repository.ts#OrderRepository.remove | call | 5
+src/app/api/orders/route.ts#GET -> src/lib/orders.ts#fetchOrders | call | 6
+src/app/api/orders/route.ts#POST -> src/lib/auth.ts#withAuth | call | 9
+src/app/api/orders/route.ts#POST -> src/lib/orders.ts#saveOrder | call | 11
+src/app/layout.tsx#RootLayout -> src/components/header.tsx#Header | show | 8
+src/app/orders/[id]/page.tsx#OrderPage -> src/components/cancel-button.tsx#CancelButton | show | 20
+src/app/orders/[id]/page.tsx#OrderPage -> src/lib/format.ts#formatPrice | call | 19
+src/app/orders/[id]/page.tsx#OrderPage -> src/lib/orders.ts#findOrder | call | 15
+src/app/orders/[id]/page.tsx#generateMetadata -> src/lib/orders.ts#findOrder | call | 9
+src/app/orders/page.tsx#OrdersPage -> src/components/order-list.tsx#OrderList | show | 6
+src/app/orders/page.tsx#OrdersPage -> src/lib/orders.ts#fetchOrders | call | 5
+src/components/cancel-button.tsx#CancelButton -> src/app/actions.ts#cancelOrder | press | 5
+src/components/header.tsx#Header -> src/app/orders/page.tsx#OrdersPage | navigate | 9
+src/components/header.tsx#Header -> src/stores/cart.ts#useCart | call | 6
+src/components/header.tsx#Header -> src/stores/cart.ts#useCart.countItems | call | 6
+src/components/order-list.tsx#OrderList -> src/components/order-list.tsx#OrderList.handleSelect | register | 27
+src/components/order-list.tsx#OrderList -> src/components/order-list.tsx#OrderList.handleSubmit | press | 24
+src/components/order-list.tsx#OrderList -> src/components/order-list.tsx#OrderRow | show | 27
+src/components/order-list.tsx#OrderList -> src/hooks/use-orders.ts#useOrders | call | 12
+src/components/order-list.tsx#OrderList -> src/hooks/use-orders.ts#useOrders.reload | press | 12
+src/components/order-list.tsx#OrderList.handleSelect -> src/app/orders/[id]/page.tsx#OrderPage | navigate | 15
+src/components/order-list.tsx#OrderList.handleSubmit -> src/hooks/use-orders.ts#useOrders.createOrder | call | 20
+src/components/order-list.tsx#OrderRow -> src/components/order-list.tsx#OrderList.handleSelect | notify | 36
+src/components/order-list.tsx#OrderRow -> src/lib/format.ts#formatPrice | call | 36
+src/hooks/use-orders.ts#useOrders -> src/hooks/use-orders.ts#useOrders.createOrder | call | 21
+src/hooks/use-orders.ts#useOrders -> src/hooks/use-orders.ts#useOrders.deleteOrder | call | 21
+src/hooks/use-orders.ts#useOrders -> src/hooks/use-orders.ts#useOrders.reload | call | 21
+src/hooks/use-orders.ts#useOrders.createOrder -> src/app/api/orders/route.ts#POST | request | 13
+src/hooks/use-orders.ts#useOrders.createOrder -> src/hooks/use-orders.ts#useOrders.reload | call | 14
+src/hooks/use-orders.ts#useOrders.deleteOrder -> src/app/api/orders/[id]/route.ts#DELETE | request | 18
+src/hooks/use-orders.ts#useOrders.reload -> src/app/api/orders/route.ts#GET | request | 8
+src/lib/auth.ts#withAuth -> src/lib/auth.ts#isSignedIn | call | 5
+src/lib/format.ts#formatPrice -> src/lib/format.ts#addCommas | call | 2
+src/lib/order-repository.ts#OrderRepository.add -> src/lib/order-repository.ts#OrderRepository.findAll | call | 16
+src/lib/order-repository.ts#OrderRepository.add -> src/lib/order-repository.ts#OrderRepository.save | call | 17
+src/lib/order-repository.ts#OrderRepository.findAll -> src/lib/order-repository.ts#Store.read | call | 12
+src/lib/order-repository.ts#OrderRepository.remove -> src/lib/order-repository.ts#OrderRepository.findAll | call | 21
+src/lib/order-repository.ts#OrderRepository.remove -> src/lib/order-repository.ts#OrderRepository.save | call | 22
+src/lib/order-repository.ts#OrderRepository.save -> src/lib/order-repository.ts#Store.write | call | 26
+src/lib/order-repository.ts#Store.read -> src/lib/memory-store.ts#MemoryStore.read | impl | 4
+src/lib/order-repository.ts#Store.write -> src/lib/memory-store.ts#MemoryStore.write | impl | 5
+src/lib/orders.ts#fetchOrders -> src/lib/order-repository.ts#OrderRepository.findAll | call | 10
+src/lib/orders.ts#findOrder -> src/lib/orders.ts#fetchOrders | call | 14
+src/lib/orders.ts#saveOrder -> src/lib/order-repository.ts#OrderRepository.add | call | 20
+src/lib/orders.ts#トップレベル -> src/lib/order-repository.ts#OrderRepository.OrderRepository | call | 1
+src/stores/cart.ts#useCart.addItem -> src/stores/cart.ts#normalizeId | call | 7

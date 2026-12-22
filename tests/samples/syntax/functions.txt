@@ -1,0 +1,143 @@
+[go/pipeline.go] 要約
+トップレベル | 説明
+  > newError
+Logger.Print | 説明
+NewBus | 説明
+Bus.On | 説明
+.Emit | 説明
+  > wrap
+  > Logger.Print | call | b.Print(event.format())
+  > Event.format | call | b.Print(event.format())
+newError | 説明
+wrap | 説明
+Event.format | 説明 | | func (e Event) format() string { return fmt.Sprintf(template, e.Name)
+Sum | 説明
+Map | 説明
+  > countLetters | notify | changed = append(changed, change(list[index]))
+Start | 説明
+  > NewBus
+  > Bus.On
+  > Bus.handleStart
+  > check
+  > Map
+  > countLetters | register
+  > Sum
+  > Logger.Print
+  > Bus.Emit
+Bus.handleStart | 説明
+  > check
+check | 説明
+countLetters | 説明
+[java/Pipeline.java] 要約
+Pipeline.Pipeline | 説明 | | Pipeline(Function<? super I, ? extends O> step, Runnable onClose, Stri
+.identity | 説明
+  > .Pipeline
+  > .logClose
+.then | 説明
+  > .Pipeline
+  > .close
+.run | 説明
+  > .isSkipped
+.isSkipped | 説明
+  > .count
+  > Texts.quote
+  > Mode.isIdle
+.count | 説明
+.logClose | 説明
+.close | 説明
+Mode.isIdle | 説明
+.Mode | 説明
+Builder.name | 説明 | | Builder name(String name) { this.name = name; return this; }
+.build | 説明
+  > Pipeline.identity
+  > Pipeline.then
+  > Texts.quote
+Pipeline.main | 説明
+  > Builder.name
+  > Builder.build
+  > .run
+Texts.quote | 説明
+.describe | 説明
+  > .quote
+  > .name
+.name | 説明
+[kotlin/Shapes.kt] 要約
+Shape.scale | 説明
+  > Circle.scale | impl
+  > Box.scale | impl
+  > Empty.scale | impl
+Circle.area | 説明 | property
+  > Double.squared
+.scale | 説明
+Box.init | 説明 | | constructor(side: Int) : this(side.toDouble()) {
+  > log
+.scale | 説明
+Empty.scale | 説明
+Double.squared | 説明
+List.pick | 説明
+log | 説明
+Canvas.init | 説明 | | class Canvas<S : Shape>(private val listener: Listener<S>? = null) {
+  > .report
+.plusAssign | 説明
+.describe | 説明
+  > Double.squared
+  > .formatSize
+.total | 説明
+  > total.round
+total.round | 説明
+Canvas.largest | 説明
+  > Shape.scale
+.report | 説明
+  > log
+.formatSize | 説明
+.create | 説明
+  > .init | call | fun create(): Canvas<Shape> = Canvas<Shape> { shape -> log(shape.toStr
+  > log
+main | 説明
+  > Canvas.create
+  > Canvas.describe
+  > Box.init | call | canvas.describe(Shape.Box(3))
+  > Canvas.total
+  > List.pick
+  > draw
+draw | 説明
+  > Canvas.largest
+[php/Cart.php] 要約
+Audited.__construct | 説明
+Status.label | 説明
+  > .decorate
+.decorate | 説明
+.fromRequest | 説明
+CountsItems.count | 説明
+.touch | 説明
+BaseCart.__construct | 説明
+  > Status.fromRequest
+.touch | 説明
+  > write_log | call | record('touch');
+.empty | 説明
+  > .__construct | call | return new static();
+Cart.add | 説明
+  > CountsItems.count
+  > .describeLimit
+  > .withTax
+  > BaseCart.touch
+.summary | 説明
+  > .line
+  > .compare
+  > Status.label
+  > format_price
+  > CountsItems.count
+.line | 説明
+.compare | 説明
+.withTax | 説明
+.describeLimit | 説明
+make_cart | 説明
+  > BaseCart.empty
+  > Cart.add
+  > BaseCart.__construct | call | if (!$cart instanceof Cart): return new Cart(); endif;
+  > make_cart.handle
+make_cart.handle | 説明
+  > Cart.summary
+[php/helpers.php] 要約
+format_price | 説明
+write_log | 説明

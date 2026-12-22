@@ -1,0 +1,13 @@
+[Order.scala] 要約
+Priced.price | 説明
+  > Order.price | impl
+.label | 説明
+  > .formatPrice
+  > .price
+.formatPrice | 説明
+Order.price | 説明
+  > .applyTax
+.applyTax | 説明
+.parseOrder | 説明
+  > .parsePrice
+.parsePrice | 説明

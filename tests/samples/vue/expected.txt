@@ -1,0 +1,23 @@
+# 関数 | 始まる行、呼ぶ関数 -> 呼ばれる関数 | 種類 | 呼び出しの行
+src/components/OrderCard.vue#OrderCard | 1
+src/components/OrderCard.vue#OrderCard.formatName | 12
+src/components/OrderCard.vue#OrderCard.handleClick | 14
+src/composables/useOrders.js#useOrders | 3
+src/composables/useOrders.js#useOrders.loadOrders | 6
+src/composables/useOrders.js#useOrders.removeOrder | 11
+src/pages/OrderPage.vue#OrderPage | 1
+src/pages/OrderPage.vue#OrderPage.buildTitle | 9
+src/pages/OrderPage.vue#OrderPage.handleRemove | 13
+src/pages/OrderPage.vue#OrderPage.refresh | 27
+src/components/OrderCard.vue#OrderCard -> src/components/OrderCard.vue#OrderCard.formatName | call | 3
+src/components/OrderCard.vue#OrderCard -> src/components/OrderCard.vue#OrderCard.handleClick | press | 4
+src/composables/useOrders.js#useOrders -> src/composables/useOrders.js#useOrders.loadOrders | call | 16
+src/composables/useOrders.js#useOrders -> src/composables/useOrders.js#useOrders.removeOrder | call | 16
+src/composables/useOrders.js#useOrders.removeOrder -> src/composables/useOrders.js#useOrders.loadOrders | call | 13
+src/pages/OrderPage.vue#OrderPage -> src/components/OrderCard.vue#OrderCard | show | 3
+src/pages/OrderPage.vue#OrderPage -> src/composables/useOrders.js#useOrders | call | 4
+src/pages/OrderPage.vue#OrderPage -> src/composables/useOrders.js#useOrders.loadOrders | call | 6
+src/pages/OrderPage.vue#OrderPage -> src/pages/OrderPage.vue#OrderPage.buildTitle | call | 7
+src/pages/OrderPage.vue#OrderPage -> src/pages/OrderPage.vue#OrderPage.handleRemove | event | 23
+src/pages/OrderPage.vue#OrderPage -> src/pages/OrderPage.vue#OrderPage.refresh | press | 22
+src/pages/OrderPage.vue#OrderPage.handleRemove -> src/composables/useOrders.js#useOrders.removeOrder | call | 14

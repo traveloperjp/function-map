@@ -1,0 +1,25 @@
+# 関数 | 始まる行、呼ぶ関数 -> 呼ばれる関数 | 種類 | 呼び出しの行
+app/Http/Controllers/OrderController.php#OrderController.index | 9
+app/Http/Controllers/OrderController.php#OrderController.loadOrder | 19
+app/Http/Controllers/OrderController.php#OrderController.show | 14
+app/Livewire/OrderList.php#OrderList.remove | 16
+app/Livewire/OrderList.php#OrderList.render | 27
+app/Livewire/OrderList.php#OrderList.resetSelection | 22
+app/Livewire/OrderList.php#OrderList.updatedSearch | 11
+resources/js/Pages/Orders/Show.vue#Show | 1
+resources/js/Pages/Orders/Show.vue#Show.describe | 3
+resources/views/livewire/order-list.blade.php#livewire.order-list | 1
+resources/views/orders.blade.php#orders | 1
+routes/web.php#GET /orders | 6
+routes/web.php#GET /orders/{id} | 7
+app/Http/Controllers/OrderController.php#OrderController.index -> resources/views/orders.blade.php#orders | show | 11
+app/Http/Controllers/OrderController.php#OrderController.show -> app/Http/Controllers/OrderController.php#OrderController.loadOrder | call | 16
+app/Http/Controllers/OrderController.php#OrderController.show -> resources/js/Pages/Orders/Show.vue#Show | show | 16
+app/Livewire/OrderList.php#OrderList.remove -> app/Livewire/OrderList.php#OrderList.resetSelection | call | 18
+app/Livewire/OrderList.php#OrderList.render -> resources/views/livewire/order-list.blade.php#livewire.order-list | show | 29
+app/Livewire/OrderList.php#OrderList.updatedSearch -> app/Livewire/OrderList.php#OrderList.resetSelection | call | 13
+resources/js/Pages/Orders/Show.vue#Show -> resources/js/Pages/Orders/Show.vue#Show.describe | call | 7
+resources/views/livewire/order-list.blade.php#livewire.order-list -> app/Livewire/OrderList.php#OrderList.remove | press | 4
+resources/views/orders.blade.php#orders -> app/Livewire/OrderList.php#OrderList.render | show | 2
+routes/web.php#GET /orders -> app/Http/Controllers/OrderController.php#OrderController.index | call | 6
+routes/web.php#GET /orders/{id} -> app/Http/Controllers/OrderController.php#OrderController.show | call | 7

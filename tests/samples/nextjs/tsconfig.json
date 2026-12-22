@@ -1,0 +1,4 @@
+{
+  // パスの別名
+  "compilerOptions": { "strict": true, "jsx": "preserve", "baseUrl": ".", "paths": { "@/*": ["./src/*"] } },
+}

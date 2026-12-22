@@ -1,0 +1,23 @@
+[order_page.dart] 要約
+main | 説明
+  > ShopApp.build | show
+ShopApp.build | 説明
+  > _OrderPageState.build | show | return MaterialApp(home: OrderPage(store: OrderStore()));
+OrderPage.createState | 説明
+  > _OrderPageState.initState | call | State<OrderPage> createState() => _OrderPageState();
+_OrderPageState.initState | 説明
+  > ._reloadOrders
+._reloadOrders | 説明
+  > OrderStore.fetchPrices | call | final prices = await widget.store.fetchPrices();
+  > .build | event | setState(() => _prices = prices);
+.build | 説明
+  > ._addOrder | press
+  > ._buildRow
+._buildRow | 説明
+  > formatPrice
+._addOrder | 説明
+  > OrderStore.addPrice
+  > ._reloadOrders
+OrderStore.fetchPrices | 説明 | | Future<List<int>> fetchPrices() async => List.of(_prices);
+.addPrice | 説明
+formatPrice | 説明

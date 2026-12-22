@@ -1,0 +1,12 @@
+{
+  "name": "function-map",
+  "owner": { "name": "traveloperjp" },
+  "description": "関数の関連図を作るプラグイン",
+  "plugins": [
+    {
+      "name": "function-map",
+      "source": "./",
+      "description": "どの関数がどの関数を呼んでいるかを、ブラウザで見られる1枚の図にする"
+    }
+  ]
+}

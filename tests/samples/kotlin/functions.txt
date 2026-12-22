@@ -1,0 +1,67 @@
+[app/src/main/java/com/example/shop/AppContainer.kt] 要約
+AppContainer.init | 説明 | | object AppContainer {
+  > .buildClock
+.buildViewModelFactory | 説明
+  > OrderViewModel.init | call | fun buildViewModelFactory() = factory { OrderViewModel(repository) }
+.buildClock | 説明
+[app/src/main/java/com/example/shop/MainActivity.kt] 要約
+MainActivity.init | 説明 | | class MainActivity : ComponentActivity() {
+  > AppContainer.buildViewModelFactory
+.onCreate | 説明
+  > ShopTheme | show
+  > ShopApp | show
+  > .openHelp
+.openHelp | 説明
+  > HelpActivity.onCreate | navigate | startActivity(Intent(this, HelpActivity::class.java))
+HelpActivity.onCreate | 説明
+ShopApp | 説明 | view
+  > OrderListScreen | show
+  > OrderDetailScreen | show
+[app/src/main/java/com/example/shop/data/Order.kt] 要約
+Order.totalPrice | 説明 | property
+  > OrderItem.subtotal
+.isRecent | 説明
+.parse | 説明
+OrderItem.subtotal | 説明 | property
+Int.toPriceText | 説明
+[app/src/main/java/com/example/shop/data/OrderRepository.kt] 要約
+Clock.now | 説明
+  > SystemClock.now | impl
+SystemClock.now | 説明
+OrderRepository.fetchOrders | 説明
+  > RemoteOrderRepository.fetchOrders | impl
+.cancelOrder | 説明
+  > RemoteOrderRepository.cancelOrder | impl
+RemoteOrderRepository.fetchOrders | 説明
+  > OrderApi.requestOrders
+  > Order.parse
+  > Order.isRecent
+  > Clock.now
+  > .remember
+.cancelOrder | 説明
+  > OrderApi.deleteOrder
+.remember | 説明
+OrderApi.requestOrders | 説明
+.deleteOrder | 説明
+[app/src/main/java/com/example/shop/ui/OrderScreens.kt] 要約
+OrderListScreen | 説明 | view
+  > OrderRow | show
+  > OrderViewModel.loadOrders | press
+OrderRow | 説明 | view
+  > Order.totalPrice
+  > Int.toPriceText
+OrderDetailScreen | 説明 | view
+  > OrderViewModel.findOrder
+  > Order.totalPrice
+  > Int.toPriceText
+  > OrderViewModel.cancelOrder | press
+ShopTheme | 説明 | view
+[app/src/main/java/com/example/shop/ui/OrderViewModel.kt] 要約
+OrderViewModel.init | 説明 | | init {
+  > .loadOrders
+.loadOrders | 説明
+  > OrderRepository.fetchOrders
+.cancelOrder | 説明
+  > OrderRepository.cancelOrder
+  > .loadOrders
+.findOrder | 説明

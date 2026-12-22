@@ -1,0 +1,15 @@
+# 関数 | 始まる行、呼ぶ関数 -> 呼ばれる関数 | 種類 | 呼び出しの行
+order_controller.ex#OrderController.create | 11
+order_controller.ex#OrderController.index | 7
+order_controller.ex#OrderController.require_user | 17
+order_controller.ex#Orders.build_changeset | 31
+order_controller.ex#Orders.list_orders | 22
+order_controller.ex#Orders.notify_shop | 36
+order_controller.ex#Orders.place_order | 24
+order_controller.ex#Orders.sum_prices | 33
+order_controller.ex#OrderController.create -> order_controller.ex#OrderController.require_user | call | 5
+order_controller.ex#OrderController.create -> order_controller.ex#Orders.place_order | call | 12
+order_controller.ex#OrderController.index -> order_controller.ex#Orders.list_orders | call | 8
+order_controller.ex#Orders.build_changeset -> order_controller.ex#Orders.sum_prices | call | 31
+order_controller.ex#Orders.place_order -> order_controller.ex#Orders.build_changeset | call | 26
+order_controller.ex#Orders.place_order -> order_controller.ex#Orders.notify_shop | call | 28

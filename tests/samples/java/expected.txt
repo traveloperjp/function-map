@@ -1,0 +1,40 @@
+# 関数 | 始まる行、呼ぶ関数 -> 呼ばれる関数 | 種類 | 呼び出しの行
+src/main/java/com/example/shop/OrderController.java#OrderController.OrderController | 16
+src/main/java/com/example/shop/OrderController.java#OrderController.createOrder | 26
+src/main/java/com/example/shop/OrderController.java#OrderController.getOrder | 21
+src/main/java/com/example/shop/OrderController.java#OrderController.log | 32
+src/main/java/com/example/shop/OrderController.java#OrderResponse.from | 39
+src/main/java/com/example/shop/order/Order.java#Entity.Entity | 19
+src/main/java/com/example/shop/order/Order.java#Entity.getId | 23
+src/main/java/com/example/shop/order/Order.java#Order.Order | 6
+src/main/java/com/example/shop/order/Order.java#Order.describe | 11
+src/main/java/com/example/shop/order/OrderRepository.java#OrderRepository.findAll | 11
+src/main/java/com/example/shop/order/OrderRepository.java#OrderRepository.findById | 9
+src/main/java/com/example/shop/order/OrderRepository.java#OrderRepository.save | 7
+src/main/java/com/example/shop/order/OrderService.java#OrderListener.onPlaced | 42
+src/main/java/com/example/shop/order/OrderService.java#OrderNotFoundException.OrderNotFoundException | 46
+src/main/java/com/example/shop/order/OrderService.java#OrderService.OrderService | 11
+src/main/java/com/example/shop/order/OrderService.java#OrderService.countOrder | 38
+src/main/java/com/example/shop/order/OrderService.java#OrderService.findOrder | 30
+src/main/java/com/example/shop/order/OrderService.java#OrderService.findOrders | 34
+src/main/java/com/example/shop/order/OrderService.java#OrderService.placeOrder | 21
+src/main/java/com/example/shop/order/OrderService.java#constructor.onPlaced | 15
+src/main/java/com/example/shop/OrderController.java#OrderController.createOrder -> src/main/java/com/example/shop/OrderController.java#OrderController.log | call | 28
+src/main/java/com/example/shop/OrderController.java#OrderController.createOrder -> src/main/java/com/example/shop/OrderController.java#OrderResponse.from | call | 29
+src/main/java/com/example/shop/OrderController.java#OrderController.createOrder -> src/main/java/com/example/shop/order/Order.java#Order.describe | call | 28
+src/main/java/com/example/shop/OrderController.java#OrderController.createOrder -> src/main/java/com/example/shop/order/OrderService.java#OrderService.findOrders | call | 29
+src/main/java/com/example/shop/OrderController.java#OrderController.createOrder -> src/main/java/com/example/shop/order/OrderService.java#OrderService.placeOrder | call | 27
+src/main/java/com/example/shop/OrderController.java#OrderController.getOrder -> src/main/java/com/example/shop/OrderController.java#OrderResponse.from | call | 22
+src/main/java/com/example/shop/OrderController.java#OrderController.getOrder -> src/main/java/com/example/shop/order/OrderService.java#OrderService.findOrder | call | 22
+src/main/java/com/example/shop/OrderController.java#OrderResponse.from -> src/main/java/com/example/shop/order/Order.java#Entity.getId | call | 40
+src/main/java/com/example/shop/OrderController.java#OrderResponse.from -> src/main/java/com/example/shop/order/Order.java#Order.describe | call | 40
+src/main/java/com/example/shop/order/Order.java#Order.Order -> src/main/java/com/example/shop/order/Order.java#Entity.Entity | call | 7
+src/main/java/com/example/shop/order/Order.java#Order.describe -> src/main/java/com/example/shop/order/Order.java#Entity.getId | call | 12
+src/main/java/com/example/shop/order/OrderService.java#OrderListener.onPlaced -> src/main/java/com/example/shop/order/OrderService.java#constructor.onPlaced | impl | 42
+src/main/java/com/example/shop/order/OrderService.java#OrderService.findOrder -> src/main/java/com/example/shop/order/OrderRepository.java#OrderRepository.findById | call | 31
+src/main/java/com/example/shop/order/OrderService.java#OrderService.findOrder -> src/main/java/com/example/shop/order/OrderService.java#OrderNotFoundException.OrderNotFoundException | call | 31
+src/main/java/com/example/shop/order/OrderService.java#OrderService.findOrders -> src/main/java/com/example/shop/order/OrderRepository.java#OrderRepository.findAll | call | 35
+src/main/java/com/example/shop/order/OrderService.java#OrderService.placeOrder -> src/main/java/com/example/shop/order/Order.java#Order.Order | call | 21
+src/main/java/com/example/shop/order/OrderService.java#OrderService.placeOrder -> src/main/java/com/example/shop/order/OrderRepository.java#OrderRepository.save | call | 23
+src/main/java/com/example/shop/order/OrderService.java#OrderService.placeOrder -> src/main/java/com/example/shop/order/OrderService.java#OrderListener.onPlaced | call | 25
+src/main/java/com/example/shop/order/OrderService.java#constructor.onPlaced -> src/main/java/com/example/shop/order/OrderService.java#OrderService.countOrder | call | 16

@@ -1,0 +1,15 @@
+[order_controller.ex] 要約
+OrderController.index | 説明
+  > Orders.list_orders
+.create | 説明
+  > Orders.place_order
+  > .require_user | call | plug :require_user when action in [:create]
+.require_user | 説明
+Orders.list_orders | 説明
+.place_order | 説明
+  > .build_changeset
+  > .notify_shop
+.build_changeset | 説明
+  > .sum_prices
+.sum_prices | 説明
+.notify_shop | 説明

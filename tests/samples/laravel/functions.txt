@@ -1,0 +1,106 @@
+[app/Events/OrderPlaced.php] 要約
+OrderPlaced.__construct | 説明
+[app/Http/Controllers/OrderApiController.php] 要約
+OrderApiController.__construct | 説明
+.index | 説明
+  > OrderRepository.findRecent
+  > Order.calculateTotal
+.destroy | 説明
+  > OrderRepository.delete
+.show | 説明
+[app/Http/Controllers/OrderController.php] 要約
+OrderController.__construct | 説明
+.index | 説明
+  > OrderService.findRecentOrders
+  > orders.index | show
+.show | 説明
+  > .authorizeOwner
+  > orders.show | show
+.store | 説明
+  > OrderService.placeOrder
+  > .show | navigate
+  > StoreOrderRequest.authorize | call | public function store(StoreOrderRequest $request): RedirectResponse
+  > StoreOrderRequest.rules | call | public function store(StoreOrderRequest $request): RedirectResponse
+.authorizeOwner | 説明
+  > Order.isOwnedBy
+[app/Http/Controllers/ReportController.php] 要約
+ReportController.__invoke | 説明
+  > BuildReport.__construct
+  > BuildReport.handle | event | BuildReport::dispatch(now());
+[app/Http/Requests/StoreOrderRequest.php] 要約
+StoreOrderRequest.authorize | 説明
+.rules | 説明
+[app/Jobs/BuildReport.php] 要約
+BuildReport.__construct | 説明
+.handle | 説明
+  > OrderService.findRecentOrders
+[app/Listeners/SendOrderMail.php] 要約
+SendOrderMail.handle | 説明
+  > .buildText
+.buildText | 説明
+  > Order.calculateTotal
+[app/Models/Order.php] 要約
+Order.items | 説明
+.calculateTotal | 説明
+  > .items
+  > OrderItem.calculateSubtotal
+.addItem | 説明
+  > .items
+.isOwnedBy | 説明
+[app/Models/OrderItem.php] 要約
+OrderItem.calculateSubtotal | 説明
+[app/Providers/AppServiceProvider.php] 要約
+AppServiceProvider.register | 説明
+[app/Repositories/EloquentOrderRepository.php] 要約
+EloquentOrderRepository.findRecent | 説明
+.save | 説明
+.delete | 説明
+[app/Repositories/OrderRepository.php] 要約
+OrderRepository.findRecent | 説明
+  > EloquentOrderRepository.findRecent | impl
+.save | 説明
+  > EloquentOrderRepository.save | impl
+.delete | 説明
+  > EloquentOrderRepository.delete | impl
+[app/Services/OrderService.php] 要約
+OrderService.__construct | 説明
+.findRecentOrders | 説明
+  > OrderRepository.findRecent
+.placeOrder | 説明
+  > Order.addItem
+  > OrderRepository.save
+  > OrderPlaced.__construct
+  > SendOrderMail.handle | event | event(new OrderPlaced($order));
+[resources/views/components/order-card.blade.php] 要約
+components.order-card | 説明 | view
+  > OrderController.show | navigate
+[resources/views/layouts/app.blade.php] 要約
+layouts.app | 説明 | view
+[resources/views/orders/index.blade.php] 要約
+orders.index | 説明 | view
+  > OrderController.store | navigate
+  > layouts.app | show
+  > components.order-card | show
+[resources/views/orders/show.blade.php] 要約
+orders.show | 説明 | view
+  > Order.calculateTotal
+  > layouts.app | show
+[resources/views/welcome.blade.php] 要約
+welcome | 説明 | view
+  > OrderController.index | navigate
+[routes/api.php] 要約
+GET /api/orders | 説明 | route | Route::apiResource('orders', OrderApiController::class)->only(['index'
+  > OrderApiController.index
+DELETE /api/orders/{id} | 説明 | route | Route::apiResource('orders', OrderApiController::class)->only(['index'
+  > OrderApiController.destroy
+[routes/web.php] 要約
+GET / | 説明 | route | Route::get('/', function () {
+  > welcome | show
+GET /orders | 説明 | route | Route::get('/', [OrderController::class, 'index'])->name('index');
+  > OrderController.index
+GET /orders/{order} | 説明 | route | Route::get('/{order}', [OrderController::class, 'show'])->name('show')
+  > OrderController.show
+POST /orders | 説明 | route | Route::post('/', [OrderController::class, 'store'])->name('store');
+  > OrderController.store
+GET /report | 説明 | route | Route::get('/report', ReportController::class)->name('report');
+  > ReportController.__invoke

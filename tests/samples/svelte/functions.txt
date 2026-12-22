@@ -1,0 +1,21 @@
+[src/lib/OrderForm.svelte] 要約
+OrderForm | 説明 | view
+  > OrderForm.sumPrices
+  > OrderRow | show
+  > formatPrice
+  > OrderForm.submit | press
+  > OrderForm.remove | event
+OrderForm.sumPrices | 説明
+.submit | 説明
+  > addOrder
+.remove | 説明
+[src/lib/OrderRow.svelte] 要約
+OrderRow | 説明 | view
+  > OrderRow.describe
+OrderRow.describe | 説明
+  > formatPrice
+[src/lib/orders.ts] 要約
+addOrder | 説明
+  > save
+save | 説明
+formatPrice | 説明

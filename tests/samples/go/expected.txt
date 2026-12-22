@@ -1,0 +1,31 @@
+# 関数 | 始まる行、呼ぶ関数 -> 呼ばれる関数 | 種類 | 呼び出しの行
+cmd/shop/main.go#listOrders | 18
+cmd/shop/main.go#main | 10
+cmd/shop/main.go#withLog | 31
+cmd/shop/main.go#writeError | 35
+internal/order/order.go#MemoryStore.Load | 30
+internal/order/order.go#MemoryStore.Save | 32
+internal/order/order.go#NewMemoryStore | 28
+internal/order/order.go#Order.Describe | 18
+internal/order/order.go#formatTime | 22
+internal/order/order.go#newOrder | 14
+internal/order/order.go#sortByTime | 24
+internal/order/service.go#NewService | 15
+internal/order/service.go#Service.List | 20
+internal/order/service.go#Service.Place | 28
+internal/order/service.go#Store.Load | 7
+internal/order/service.go#Store.Save | 8
+cmd/shop/main.go#listOrders -> cmd/shop/main.go#writeError | call | 22
+cmd/shop/main.go#listOrders -> internal/order/order.go#Order.Describe | call | 26
+cmd/shop/main.go#listOrders -> internal/order/service.go#Service.List | call | 20
+cmd/shop/main.go#main -> cmd/shop/main.go#listOrders | call | 14
+cmd/shop/main.go#main -> cmd/shop/main.go#withLog | call | 15
+cmd/shop/main.go#main -> internal/order/order.go#NewMemoryStore | call | 11
+cmd/shop/main.go#main -> internal/order/service.go#NewService | call | 12
+internal/order/order.go#Order.Describe -> internal/order/order.go#formatTime | call | 19
+internal/order/service.go#Service.List -> internal/order/order.go#sortByTime | call | 25
+internal/order/service.go#Service.List -> internal/order/service.go#Store.Load | call | 21
+internal/order/service.go#Service.Place -> internal/order/order.go#newOrder | call | 29
+internal/order/service.go#Service.Place -> internal/order/service.go#Store.Save | call | 30
+internal/order/service.go#Store.Load -> internal/order/order.go#MemoryStore.Load | impl | 7
+internal/order/service.go#Store.Save -> internal/order/order.go#MemoryStore.Save | impl | 8

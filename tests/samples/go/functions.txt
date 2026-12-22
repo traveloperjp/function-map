@@ -1,0 +1,33 @@
+[cmd/shop/main.go] 要約
+main | 説明
+  > NewMemoryStore
+  > NewService
+  > listOrders
+  > withLog
+listOrders | 説明
+  > Service.List
+  > writeError
+  > Order.Describe
+withLog | 説明
+writeError | 説明
+[internal/order/order.go] 要約
+newOrder | 説明
+Order.Describe | 説明
+  > formatTime
+formatTime | 説明
+sortByTime | 説明
+NewMemoryStore | 説明
+MemoryStore.Load | 説明
+.Save | 説明
+[internal/order/service.go] 要約
+Store.Load | 説明
+  > MemoryStore.Load | impl
+.Save | 説明
+  > MemoryStore.Save | impl
+NewService | 説明
+Service.List | 説明
+  > Store.Load
+  > sortByTime
+.Place | 説明
+  > newOrder
+  > Store.Save
