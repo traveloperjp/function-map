@@ -105,3 +105,7 @@ python3 tests/check_changes.py
 | `skills/update/` | 変更を反映するスキル |
 | `engine/` | 書かれた内容をコードと照らし合わせ、図を描くプログラム |
 | `tests/` | 言語ごとのサンプルと自動テスト |
+
+## ライセンス
+
+[MIT](LICENSE)

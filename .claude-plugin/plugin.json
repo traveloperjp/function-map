@@ -4,5 +4,6 @@
   "description": "どの関数がどの関数を呼んでいるかを、ブラウザで見られる1枚の図にする。Claudeがコードを読んで書くので、プログラミング言語を問わない。コードを変えたあとは、/function-map:update でGitの差分から反映する。",
   "author": { "name": "traveloperjp" },
   "repository": "https://github.com/traveloperjp/function-map",
+  "license": "MIT",
   "keywords": ["function-map", "call-graph", "documentation", "visualization", "code-reading"]
 }
