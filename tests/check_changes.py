@@ -83,7 +83,7 @@ def start_trial(folder):
     trial.save(".gitignore", "/docs/function-map.html\n")
     trial.commit("最初")
     _, output = trial.run_map(folder, "--start")
-    check("作り始めると、図に入れるファイルの数が出る", "app/models/*.rb 2件" in output and trial.load(WRITTEN).startswith("# "))
+    check("作り始めると、図に入れるファイルの数が出る", "図に入れるファイル: 10件" in output and "app/models/*.rb 2件" in output and trial.load(WRITTEN).startswith("# "))
     _, output = trial.run_map("--changes")
     check("初めは、すべてのファイルが未読になる", "まだ読んでいないファイル（全体を読んで書く）: 10件" in output)
     code, output = trial.run_map("--done", "app/")

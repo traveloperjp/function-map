@@ -30,6 +30,7 @@ from written_map import TOP_LEVEL_NAME, WrittenMap
 ENGINE_FOLDER = os.path.dirname(os.path.abspath(__file__))
 SCAFFOLD_FOLDER = os.path.join(ENGINE_FOLDER, "scaffold")
 SHOWN_COUNT = 15
+SHOWN_PATTERN_COUNT = 40
 MAX_DIFF_CHARACTERS = 24_000  # 一度に読み切れる長さ。
 
 Problem = collections.namedtuple("Problem", ["path", "text"])  # path は、直すファイルの見出し。どれでもなければ空。
@@ -317,7 +318,14 @@ def print_sources(project):
         counts = included if project.is_included(path) else left_out
         counts[f"{place}*{os.path.splitext(name)[1]}"] += 1
     for title, counts in (("図に入れるファイル", included), ("入れないファイル", left_out)):
-        print_group(title, [f"{pattern} {count}件" for pattern, count in counts.most_common()], 40)
+        if not counts:
+            continue
+        print(f"{title}: {sum(counts.values())}件")
+        patterns = counts.most_common()
+        for pattern, count in patterns[:SHOWN_PATTERN_COUNT]:
+            print(f"  {pattern} {count}件")
+        if len(patterns) > SHOWN_PATTERN_COUNT:
+            print(f"  そのほか {sum(count for _, count in patterns[SHOWN_PATTERN_COUNT:])}件")
 
 
 # --- 入口 ---
